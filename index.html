@@ -9,9 +9,19 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 21px/1.7 var(--sans)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{padding:48px 0 20px}
-h1{font-size:clamp(34px,5vw,52px);margin:0 0 8px;font-weight:900}
-header p{color:var(--ink2);margin:0}
+.hero-wrap{position:relative;height:170vh}
+.hero{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(120% 100% at 50% 100%,#3a2d18,#14110c);color:#F6EEDC;display:grid;place-items:center;text-align:center;transform-origin:50% 40%;will-change:transform}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;padding:0 24px;max-width:900px}
+.hero h1{font-size:clamp(38px,7vw,78px);line-height:1.25;margin:0 0 14px;font-weight:900}
+.hero h1 .ln,.hero p .ln{display:block;overflow:hidden}
+.hero h1 .ln span,.hero p .ln span{display:block;transform:translateY(110%);opacity:0}
+.hero.go .ln span{animation:hrise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes hrise{to{transform:none;opacity:1}}
+.hero p{margin:0;color:#D8CBB0}
+.hero .dn{margin-top:26px;color:var(--sun2);font-weight:700}
+.after{position:relative;z-index:1;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.hero .ln span{transform:none;opacity:1;animation:none!important}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;padding:24px 0 60px}
 .card{background:var(--night);color:#F6EEDC;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .screen{position:relative;height:280px;overflow:hidden;background:radial-gradient(120% 100% at 50% 100%,#3a2d18,#14110c)}
@@ -108,11 +118,11 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>反向技能書 14 招，每招都能玩</h1>
-<p>下面每一格都是真的會動的示範，用同樣的手法重寫，用滑桿、按鈕直接操作，看了就知道做出來的網頁長什麼樣子。要用哪一招，跟 AI 說「我要第幾招」就行。</p>
-</header>
+<div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">14 招，每招都能玩</span></span></h1>
+<p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
+<div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
+<div class="after"><div class="wrap">
 <div class="grid">
 
 <div class="card" id="s1"><div class="screen"><div class="car" id="car1">🚗</div><div class="txt" id="t1">轉過來，它在看你。</div></div>
@@ -161,7 +171,7 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 <div class="card"><div class="screen"><div class="s14" id="s14"></div></div>
 <div class="cap"><h2>⑭ 圖片清單防跳版</h2><p>先用主色佔好位置，圖載入後淡入，整頁不會往下跳</p><button id="b14">模擬載入</button></div></div>
 
-</div></div>
+</div></div></div>
 <script>
 const $=s=>document.querySelector(s);
 /* 1 */
@@ -188,13 +198,18 @@ const data=[{n:'晨光咖啡',tag:'手沖現烤，一杯喝出產地',nums:[['12
 function show6(i){const d=data[i];$('#s6').innerHTML=`<h3 style="color:#fff;text-shadow:0 0 20px ${d.c}">${d.n}</h3><div>${d.tag}</div><div class="nums">${d.nums.map(n=>`<div><b>${n[0]}</b>${n[1]}</div>`).join('')}</div>`}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show6(+b.dataset.p));show6(0);
 /* 7 */
-(()=>{const c=$('#cv7'),x=c.getContext('2d');let W,H,mx=.5,my=.5,cx=.5,cy=.5;function rs(){W=c.width=c.clientWidth*devicePixelRatio;H=c.height=c.clientHeight*devicePixelRatio}rs();addEventListener('resize',rs);
-c.parentElement.onmousemove=e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height};
-const N=50;function f(t){x.clearRect(0,0,W,H);cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const yaw=(cx-.5)*.8,pitch=.9+(cy-.5)*.3;
-for(let i=0;i<N;i++)for(let j=0;j<N;j++){let X=(i-N/2)*14,Z=(j-N/2)*14;const Y=Math.sin(i*.35+t*.0015)*14+Math.sin(j*.3+t*.0011)*14;
+function wave(c,hover,dim){const x=c.getContext('2d');let W,H,mx=.5,my=.5,cx=.5,cy=.5;function rs(){W=c.width=c.clientWidth*devicePixelRatio;H=c.height=c.clientHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+hover.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
+const N=50,still=matchMedia('(prefers-reduced-motion:reduce)').matches;function f(t){x.clearRect(0,0,W,H);cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const yaw=(cx-.5)*.8,pitch=.9+(cy-.5)*.3,sc=Math.max(W,H*1.4)/1000;
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){let X=(i-N/2)*14,Z=(j-N/2)*14;const tt=still?0:t;const Y=Math.sin(i*.35+tt*.0015)*14+Math.sin(j*.3+tt*.0011)*14;
 const x1=X*Math.cos(yaw)-Z*Math.sin(yaw),z1=X*Math.sin(yaw)+Z*Math.cos(yaw);const y2=Y*Math.cos(pitch)-z1*Math.sin(pitch),z2=Y*Math.sin(pitch)+z1*Math.cos(pitch)+520;
-const s=480/z2,px=W/2+x1*s*devicePixelRatio,py=H/2+y2*s*devicePixelRatio+40;x.fillStyle=`rgba(255,${180+Y*3|0},40,${Math.min(1,s*1.2)})`;x.fillRect(px,py,2*devicePixelRatio,2*devicePixelRatio)}
-requestAnimationFrame(f)}requestAnimationFrame(f)})();
+const s=480/z2*sc,px=W/2+x1*s,py=H/2+y2*s+(dim?H*.12:40),a=Math.min(1,s*1.2/sc)*(dim?.7:1);x.fillStyle=`rgba(255,${180+Y*3|0},40,${a})`;x.fillRect(px,py,2*devicePixelRatio,2*devicePixelRatio)}
+requestAnimationFrame(f)}requestAnimationFrame(f)}
+wave($('#cv7'),$('#cv7').parentElement,false);
+/* 開場：粒子波浪(⑦)＋文字升起(⑪)＋捲動縮框(⑧) */
+(()=>{const h=$('#hero');wave($('#cvh'),h,true);requestAnimationFrame(()=>h.classList.add('go'));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const mob=innerWidth<760;let cur=0;(function f(){const t=Math.min(1,scrollY/(innerHeight*.7)),k=mob?.97:.9;cur+=(t-cur)*.08;h.style.transform=`scale(${1-cur*(1-k)})`;h.style.borderRadius=(cur*18)+'px';requestAnimationFrame(f)})()})();
 /* 8 */
 const r8=$('#r8');r8.oninput=()=>{const v=r8.value/100;$('#box8').style.setProperty('--s',1-v*.22);$('#box8').style.setProperty('--rd',(v*18)+'px')};
 /* 9 */
