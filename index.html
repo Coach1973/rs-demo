@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反向技能書 14 招示範</title>
+<style>
+:root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 21px/1.7 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 20px}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 8px;font-weight:900}
+header p{color:var(--ink2);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;padding:24px 0 60px}
+.card{background:var(--night);color:#F6EEDC;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;height:280px;overflow:hidden;background:radial-gradient(120% 100% at 50% 100%,#3a2d18,#14110c)}
+.cap{padding:16px 20px;display:grid;gap:10px;font-size:20px}
+.cap h2{margin:0;font-size:24px;color:var(--sun2)}
+.cap p{margin:0;color:#D8CBB0}
+.cap input[type=range]{width:100%;accent-color:var(--sun)}
+button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border:0;border-radius:10px;padding:8px 18px;cursor:pointer;justify-self:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* 1 */
+#s1 .car{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:26px;background:linear-gradient(145deg,#f6e6c4,#c99a52 60%,#7a5524);box-shadow:0 30px 50px rgba(0,0,0,.6);display:grid;place-items:center;font-size:60px;transform:perspective(500px) rotateY(var(--r,0deg))}
+#s1 .txt{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:900;font-size:28px;opacity:var(--o,0)}
+/* 2 */
+.f2{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;padding:14px 18px;gap:8px}
+.lane{position:relative;border:1px dashed rgba(255,214,92,.4);border-radius:10px}
+.lane small{position:absolute;left:10px;top:4px;color:var(--sun2);font-size:20px}
+.dot{position:absolute;top:50%;width:34px;height:34px;margin-top:-6px;border-radius:50%;background:#fff}
+.ticks{position:absolute;left:0;right:0;bottom:6px;height:10px}
+.ticks i{position:absolute;width:3px;height:10px;background:var(--sun2)}
+/* 3 */
+.c3{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center}
+.c3 b{display:block;font:900 46px/1 var(--sans);color:#fff}
+.c3 span{font-size:20px;color:var(--sun2)}
+/* 4 */
+.p4{position:absolute;left:50%;top:54%;width:170px;height:130px;transform:translate(-50%,-50%);border-radius:22px;background:linear-gradient(145deg,#f6e6c4,#c99a52 60%,#7a5524);box-shadow:0 30px 50px rgba(0,0,0,.6)}
+.hot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:0;padding:0;background:var(--sun2);box-shadow:0 0 14px var(--sun)}
+.hot::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--sun2);animation:br 2.2s ease-out infinite}
+@keyframes br{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.laser{position:absolute;height:2px;background:linear-gradient(90deg,#fff,var(--sun));box-shadow:0 0 10px var(--sun);transform-origin:left;transform:scaleX(0);transition:transform .35s}
+.laser.on{transform:scaleX(1)}
+.hc{position:absolute;width:150px;padding:8px 12px;border-radius:12px;background:rgba(20,17,12,.85);border:1px solid rgba(255,214,92,.5);line-height:1.4;opacity:0;transition:opacity .3s .25s}
+.hc.on{opacity:1}
+.hc b{color:var(--sun2);display:block}
+/* 5 */
+#s5 .pane{position:absolute;inset:0;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none}
+#s5 section{height:280px;display:grid;place-items:center;font-weight:900;font-size:34px}
+#s5 section:nth-child(1){background:#3a2d18}#s5 section:nth-child(2){background:#2b4a3a}#s5 section:nth-child(3){background:#3a2d4a}
+/* 6 */
+.s6{position:absolute;inset:0;padding:20px;display:grid;align-content:center;gap:10px;text-align:center}
+.s6 h3{margin:0;font-size:36px;font-weight:900}
+.s6 .nums{display:flex;justify-content:center;gap:20px;color:var(--sun2)}
+.s6 .nums b{display:block;color:#fff;font-size:34px}
+/* 7 */
+#cv7{position:absolute;inset:0;width:100%;height:100%}
+/* 8 */
+.s8{position:absolute;inset:0;display:grid;place-items:center;background:#0b0907}
+.s8 .box{width:100%;height:100%;transform:scale(var(--s,1));border-radius:var(--rd,0);background:linear-gradient(135deg,#f2711c,#ffb81c 60%,#7a5524);display:grid;place-items:center;font-weight:900;font-size:34px;color:#fff;text-shadow:0 2px 10px #0006}
+/* 9 */
+.s9{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:8px}
+.wheel{height:80px;width:52px;overflow:hidden;background:#fff;border-radius:10px;color:var(--night)}
+.wheel div{transition:transform 1s cubic-bezier(.2,.8,.2,1);font:900 64px/80px var(--sans);text-align:center}
+.wheel div span{display:block;height:80px}
+/* 10 */
+.s10{position:absolute;inset:0;display:grid;align-content:center;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mq 18s linear infinite}
+.s10:hover .mq{animation-play-state:paused}
+.mq span{margin:0 14px;padding:16px 26px;border-radius:14px;background:#fff;color:var(--night);font-weight:900;font-size:26px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* 11 */
+.s11{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.s11 p{margin:4px 0;font-weight:900;font-size:30px;overflow:hidden}
+.s11 p span{display:block;transform:translateY(110%);opacity:0}
+.s11.go p span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes rise{to{transform:none;opacity:1}}
+/* 12 */
+.s12{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900}
+.s12 .pg{transition:none}
+.curtain{position:absolute;inset:0;background:var(--orange);transform:translateY(100%)}
+.curtain.in{transition:transform .46s cubic-bezier(.7,0,.3,1);transform:none}
+.curtain.out{transition:transform .5s cubic-bezier(.7,0,.3,1);transform:translateY(-100%)}
+/* 13 */
+.s13{position:absolute;inset:0;background:#0b0907}
+.s13 .frame{position:absolute;inset:44px 70px;border:2px solid rgba(255,255,255,.5);opacity:0}
+.s13 .focus{position:absolute;left:50%;top:50%;width:140px;height:100px;margin:-50px 0 0 -70px;border:3px solid var(--sun2);opacity:0}
+.s13 .logo{position:absolute;inset:0;display:grid;place-items:center;font:900 44px var(--sans);filter:blur(14px);opacity:0}
+.s13 .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.s13 .cur{position:absolute;inset:0;background:var(--orange);transform:translateY(0);opacity:0}
+.s13.go .frame{animation:fa .5s .1s forwards}
+.s13.go .focus{animation:fo 1s .4s forwards}
+.s13.go .logo{animation:lg .8s .8s forwards}
+.s13.go .flash{animation:fl .25s 1.8s}
+.s13.go .cur{opacity:1;animation:cu .6s 2s forwards}
+@keyframes fa{to{opacity:1}}
+@keyframes fo{0%{opacity:0;transform:scale(2.2)}40%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes lg{to{opacity:1;filter:blur(0)}}
+@keyframes fl{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+@keyframes cu{from{transform:translateY(100%)}to{transform:translateY(-100%)}}
+/* 14 */
+.s14{position:absolute;inset:0;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
+.s14 .im{aspect-ratio:4/3;border-radius:10px;background:var(--c);overflow:hidden}
+.s14 .im i{display:block;width:100%;height:100%;background:linear-gradient(135deg,#fff3,#0003),var(--c);opacity:0;transition:opacity .6s}
+.s14 .im.ok i{opacity:1}
+.tag{display:inline-block;background:var(--soft);color:#8A5A00;border-radius:999px;padding:0 12px;font-weight:700;font-size:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>反向技能書 14 招，每招都能玩</h1>
+<p>下面每一格都是真的會動的示範，用同樣的手法重寫，用滑桿、按鈕直接操作，看了就知道做出來的網頁長什麼樣子。要用哪一招，跟 AI 說「我要第幾招」就行。</p>
+</header>
+<div class="grid">
+
+<div class="card" id="s1"><div class="screen"><div class="car" id="car1">🚗</div><div class="txt" id="t1">轉過來，它在看你。</div></div>
+<div class="cap"><h2>① 捲軸控制影片</h2><p>往下捲，畫面跟著轉（真正的網頁是用捲軸，這裡用滑桿）</p><input type="range" id="r1" min="0" max="100" value="0"></div></div>
+
+<div class="card"><div class="screen"><div class="f2">
+<div class="lane"><small>一般影片：來回拉會卡卡的</small><div class="dot" id="d2a"></div><div class="ticks" id="k2"></div></div>
+<div class="lane"><small>每格都完整：來回拉很順</small><div class="dot" id="d2b"></div></div></div></div>
+<div class="cap"><h2>② 影片每格都是完整畫面</h2><p>拖拉滑桿比較：上面只停在關鍵格，下面每一格都跟得上</p><input type="range" id="r2" min="0" max="100" value="0"></div></div>
+
+<div class="card"><div class="screen"><div class="c3"><div><b data-to="300">0</b><span>服務家數</span></div><div><b data-to="98">0</b><span>滿意度 %</span></div><div><b data-to="7">0</b><span>天交件</span></div></div></div>
+<div class="cap"><h2>③ 數字跳動</h2><p>從 0 跳到目標值，前快後慢</p><button id="b3">播放</button></div></div>
+
+<div class="card"><div class="screen" id="sc4"><div class="p4"></div>
+<button class="hot" data-i="0" style="left:38%;top:44%"></button><button class="hot" data-i="1" style="left:66%;top:58%"></button>
+<div class="laser"></div><div class="hc"></div></div>
+<div class="cap"><h2>④ 亮點＋雷射說明卡</h2><p>點畫面上發光的點</p></div></div>
+
+<div class="card" id="s5"><div class="screen"><div class="pane" id="pane5"><section>第 1 站・開場</section><section>第 2 站・服務</section><section>第 3 站・聯絡</section></div></div>
+<div class="cap"><h2>⑤ 簡報筆模式</h2><p>按「下一站」或鍵盤方向鍵，網頁一站一站平滑捲過去</p><div class="row"><button id="b5p">上一站</button><button id="b5n">下一站</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="s6" id="s6"></div></div>
+<div class="cap"><h2>⑥ 內容和版面分開</h2><p>版面不動，只換資料，整頁自動換成另一個產品</p><div class="row"><button data-p="0">咖啡店</button><button data-p="1">補習班</button><button data-p="2">設計工作室</button></div></div></div>
+
+<div class="card"><div class="screen"><canvas id="cv7"></canvas></div>
+<div class="cap"><h2>⑦ 粒子波浪背景</h2><p>滑鼠在上面移動，鏡頭會慢慢跟著轉（2,500 顆光點，不用套件）</p></div></div>
+
+<div class="card"><div class="screen s8"><div class="box" id="box8">滿版 → 縮成卡片</div></div>
+<div class="cap"><h2>⑧ 捲動縮框開場</h2><p>往右拖，滿版畫面慢慢縮成圓角卡片（這裡放大效果好看清楚）</p><input type="range" id="r8" min="0" max="100" value="0"></div></div>
+
+<div class="card"><div class="screen s9" id="s9"></div>
+<div class="cap"><h2>⑨ 滾輪數字（純 CSS）</h2><p>像里程表一樣，一位接一位滾到目標</p><button id="b9">再滾一次</button></div></div>
+
+<div class="card"><div class="screen s10"><div class="mq" id="mq"></div></div>
+<div class="cap"><h2>⑩ 純 CSS 跑馬燈</h2><p>永遠不斷的品牌牆，滑鼠移上去會暫停</p></div></div>
+
+<div class="card"><div class="screen s11" id="s11"><div><p><span style="--i:0">用心做的好東西，</span></p><p><span style="--i:1">一句一句升起來，</span></p><p><span style="--i:2">讓人想繼續看。</span></p></div></div>
+<div class="cap"><h2>⑪ 文字升起</h2><p>文字從下面升起並顯現，一句接一句</p><button id="b11">再來一次</button></div></div>
+
+<div class="card"><div class="screen s12"><div class="pg" id="pg12">首頁</div><div class="curtain" id="cur12"></div></div>
+<div class="cap"><h2>⑫ 頁面簾幕轉場</h2><p>品牌色簾幕蓋上來，換好頁面再升走</p><button id="b12">切到下一頁</button></div></div>
+
+<div class="card"><div class="screen s13" id="s13"><div class="frame"></div><div class="focus"></div><div class="logo">LOGO</div><div class="flash"></div><div class="cur"></div></div>
+<div class="cap"><h2>⑬ 取景器開場</h2><p>取景框、對焦、標誌變清楚、快門閃、簾幕升起，約 3 秒</p><button id="b13">播放開場</button></div></div>
+
+<div class="card"><div class="screen"><div class="s14" id="s14"></div></div>
+<div class="cap"><h2>⑭ 圖片清單防跳版</h2><p>先用主色佔好位置，圖載入後淡入，整頁不會往下跳</p><button id="b14">模擬載入</button></div></div>
+
+</div></div>
+<script>
+const $=s=>document.querySelector(s);
+/* 1 */
+const r1=$('#r1');r1.oninput=()=>{const v=r1.value/100;$('#car1').style.setProperty('--r',(v*180)+'deg');$('#t1').style.setProperty('--o',v>.6?(v-.6)/.4:0)};
+/* 2 */
+const r2=$('#r2');for(let i=0;i<=100;i+=10){const t=document.createElement('i');t.style.left=i+'%';$('#k2').appendChild(t)}
+r2.oninput=()=>{const v=+r2.value;$('#d2a').style.left=`calc(${Math.round(v/20)*20}% - ${Math.round(v/20)*20*.34}px)`;$('#d2b').style.left=`calc(${v}% - ${v*.34}px)`};r2.oninput();
+/* 3 */
+function count3(){document.querySelectorAll('.c3 b').forEach(b=>{const to=+b.dataset.to,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);b.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)})}
+$('#b3').onclick=count3;count3();
+/* 4 */
+const hs=[['可替換面板','點一下就能換成你的產品照'],['收納空間','右邊放不下，自動改到左邊']];
+document.querySelectorAll('.hot').forEach(h=>h.onclick=()=>{const sc=$('#sc4'),L=$('.laser'),C=$('.hc'),i=+h.dataset.i,W=sc.clientWidth,x=h.offsetLeft,y=h.offsetTop,right=x<W-190;
+ C.innerHTML=`<b>${hs[i][0]}</b>${hs[i][1]}`;C.classList.remove('on');L.classList.remove('on');
+ const len=60,left=right?x:x-len;L.style.cssText=`left:${left}px;top:${y}px;width:${len}px;transform-origin:${right?'left':'right'}`;
+ C.style.left=right?(x+len)+'px':(x-len-150)+'px';C.style.top=(y-30)+'px';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{L.classList.add('on');C.classList.add('on')}))});
+/* 5 */
+let st5=0;const go5=n=>{st5=Math.max(0,Math.min(2,n));$('#pane5').scrollTo({top:st5*280,behavior:'smooth'})};
+$('#b5n').onclick=()=>go5(st5+1);$('#b5p').onclick=()=>go5(st5-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go5(st5+1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go5(st5-1)}});
+/* 6 */
+const data=[{n:'晨光咖啡',tag:'手沖現烤，一杯喝出產地',nums:[['12','年老店'],['3','款自家烘焙'],['4.9','顧客評分']],c:'#8a5a2b'},{n:'向日葵補習班',tag:'小班制，每個孩子都被看見',nums:[['18','位老師'],['95','% 進步率'],['6','人一班']],c:'#2b6a8a'},{n:'一筆設計',tag:'把想法畫成看得懂的品牌',nums:[['200','個案子'],['7','天交件'],['98','% 回購']],c:'#6a2b8a'}];
+function show6(i){const d=data[i];$('#s6').innerHTML=`<h3 style="color:#fff;text-shadow:0 0 20px ${d.c}">${d.n}</h3><div>${d.tag}</div><div class="nums">${d.nums.map(n=>`<div><b>${n[0]}</b>${n[1]}</div>`).join('')}</div>`}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show6(+b.dataset.p));show6(0);
+/* 7 */
+(()=>{const c=$('#cv7'),x=c.getContext('2d');let W,H,mx=.5,my=.5,cx=.5,cy=.5;function rs(){W=c.width=c.clientWidth*devicePixelRatio;H=c.height=c.clientHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+c.parentElement.onmousemove=e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height};
+const N=50;function f(t){x.clearRect(0,0,W,H);cx+=(mx-cx)*.05;cy+=(my-cy)*.05;const yaw=(cx-.5)*.8,pitch=.9+(cy-.5)*.3;
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){let X=(i-N/2)*14,Z=(j-N/2)*14;const Y=Math.sin(i*.35+t*.0015)*14+Math.sin(j*.3+t*.0011)*14;
+const x1=X*Math.cos(yaw)-Z*Math.sin(yaw),z1=X*Math.sin(yaw)+Z*Math.cos(yaw);const y2=Y*Math.cos(pitch)-z1*Math.sin(pitch),z2=Y*Math.sin(pitch)+z1*Math.cos(pitch)+520;
+const s=480/z2,px=W/2+x1*s*devicePixelRatio,py=H/2+y2*s*devicePixelRatio+40;x.fillStyle=`rgba(255,${180+Y*3|0},40,${Math.min(1,s*1.2)})`;x.fillRect(px,py,2*devicePixelRatio,2*devicePixelRatio)}
+requestAnimationFrame(f)}requestAnimationFrame(f)})();
+/* 8 */
+const r8=$('#r8');r8.oninput=()=>{const v=r8.value/100;$('#box8').style.setProperty('--s',1-v*.22);$('#box8').style.setProperty('--rd',(v*18)+'px')};
+/* 9 */
+function build9(){const t='2026'.split('');$('#s9').innerHTML=t.map(()=>`<div class="wheel"><div>${[0,1,2,3,4,5,6,7,8,9].map(n=>`<span>${n}</span>`).join('')}</div></div>`).join('')}
+function run9(){build9();const ws=document.querySelectorAll('#s9 .wheel div');'2026'.split('').forEach((d,i)=>{ws[i].style.transitionDelay=(i*70)+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>ws[i].style.transform=`translateY(${-d*80}px)`))})}
+$('#b9').onclick=run9;run9();
+/* 10 */
+const brands=['TAVA AI','榮樹下','大樹小講','顧問師天團','真公益','BNI 台南','人才軍火庫','南應大'];$('#mq').innerHTML=[...brands,...brands].map(b=>`<span>${b}</span>`).join('');
+/* 11 */
+$('#b11').onclick=()=>{const s=$('#s11');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')};$('#s11').classList.add('go');
+/* 12 */
+let pg=0;$('#b12').onclick=()=>{const c=$('#cur12');c.className='curtain';void c.offsetWidth;c.classList.add('in');setTimeout(()=>{pg=1-pg;$('#pg12').textContent=pg?'第二頁':'首頁';c.className='curtain out'},560);setTimeout(()=>{c.className='curtain'},1200)};
+/* 13 */
+$('#b13').onclick=()=>{const s=$('#s13');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')};
+/* 14 */
+const cols=['#c0773a','#3a7ac0','#5a9a4a','#a04a8a','#c0a03a','#3aa0a0'];$('#s14').innerHTML=cols.map(c=>`<div class="im" style="--c:${c}"><i></i></div>`).join('');
+$('#b14').onclick=()=>{const ims=document.querySelectorAll('#s14 .im');ims.forEach(i=>i.classList.remove('ok'));ims.forEach((i,k)=>setTimeout(()=>i.classList.add('ok'),500+k*350))};
+setTimeout(()=>$('#b14').click(),300);
+</script>
+</body>
+</html>
