@@ -213,6 +213,8 @@ $('#b13').onclick=()=>{const s=$('#s13');s.classList.remove('go');void s.offsetW
 const cols=['#c0773a','#3a7ac0','#5a9a4a','#a04a8a','#c0a03a','#3aa0a0'];$('#s14').innerHTML=cols.map(c=>`<div class="im" style="--c:${c}"><i></i></div>`).join('');
 $('#b14').onclick=()=>{const ims=document.querySelectorAll('#s14 .im');ims.forEach(i=>i.classList.remove('ok'));ims.forEach((i,k)=>setTimeout(()=>i.classList.add('ok'),500+k*350))};
 setTimeout(()=>$('#b14').click(),300);
+/* ⑧～⑭ 全螢幕示範入口 */
+document.querySelectorAll('.card').forEach(c=>{const m=c.querySelector('.cap h2').textContent.match(/^([⑧⑨⑩⑪⑫⑬⑭])/);if(!m)return;const n=8+'⑧⑨⑩⑪⑫⑬⑭'.indexOf(m[1]);const a=document.createElement('a');a.href='d'+n+'.html';a.target='_blank';a.textContent='🔍 全螢幕看完整示範';a.style.cssText='display:inline-block;background:#FFB81C;color:#1E1A14;font-weight:700;padding:8px 16px;border-radius:10px;text-decoration:none;justify-self:start';c.querySelector('.cap').appendChild(a)});
 </script>
 </body>
 </html>

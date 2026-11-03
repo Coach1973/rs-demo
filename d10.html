@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⑩ 純 CSS 跑馬燈</title><link rel="stylesheet" href="base.css">
+<style>body{display:grid;align-content:center;min-height:100vh;gap:30px;overflow:hidden}.row{overflow:hidden}.mq{display:flex;width:max-content;animation:mq 10s linear infinite}.row.rev .mq{animation-direction:reverse;animation-duration:14s}.row:hover .mq{animation-play-state:paused}
+.mq span{margin:0 14px;padding:26px 44px;border-radius:18px;background:#fff;color:#1E1A14;font-weight:900;font-size:36px;white-space:nowrap}@keyframes mq{to{transform:translateX(-50%)}}p{text-align:center;padding:0 20px}</style></head><body>
+<a class="back" href="./">← 回 14 招</a>
+<p class="hint">整排 Logo 複製兩份接在一起，慢慢往左滑；滑鼠移上去（手機按住）會暫停。真正的網頁一圈約 18 秒，這裡加快方便看。</p>
+<div class="row"><div class="mq" id="a"></div></div><div class="row rev"><div class="mq" id="b"></div></div>
+<script>const L=['TAVA AI','榮樹下','大樹小講','顧問師天團','真公益','BNI 台南','人才軍火庫','南應大'];const h=[...L,...L].map(x=>`<span>${x}</span>`).join('');a.innerHTML=h;b.innerHTML=h;</script></body></html>

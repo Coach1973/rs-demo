@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⑭ 圖片清單防跳版</title><link rel="stylesheet" href="base.css">
+<style>main{padding:76px 16px 40px;max-width:1200px;margin:0 auto}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.cols{grid-template-columns:1fr}}.col{background:#1E1A14;border-radius:14px;padding:14px}.col h2{margin:0 0 8px;font-size:24px;color:#FFD65C}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.im{border-radius:8px;overflow:hidden}.bad .im{background:transparent}.im i{display:block;width:100%;background:var(--c);opacity:0;transition:opacity .5s}.im.ok i{opacity:1}
+.good .im{aspect-ratio:4/3;background:var(--c)}.good .im i{height:100%}.bad .im i{height:0}.bad .im.ok i{height:150px}.txt{margin-top:12px;padding:14px;background:#FFF3D1;color:#2B2416;border-radius:10px;font-weight:700}</style></head><body>
+<a class="back" href="./">← 回 14 招</a><div class="bar"><button id="r">模擬慢速載入</button></div>
+<main><div class="cols"><div class="col"><h2>❌ 沒做：圖來了整頁往下跳</h2><div class="g bad" id="a"></div><div class="txt">▲ 這段文字會被圖片往下推</div></div>
+<div class="col"><h2>✅ 做了：先佔好位置</h2><div class="g good" id="b"></div><div class="txt">▲ 這段文字位置從頭到尾不動</div></div></div></main>
+<script>const C=['#c0773a','#3a7ac0','#5a9a4a','#a04a8a','#c0a03a','#3aa0a0'];function mk(id){document.getElementById(id).innerHTML=C.map(c=>`<div class="im" style="--c:${c}"><i></i></div>`).join('')}
+function run(){mk('a');mk('b');['a','b'].forEach(id=>document.querySelectorAll('#'+id+' .im').forEach((e,k)=>setTimeout(()=>e.classList.add('ok'),900+k*600)))}r.onclick=run;run();</script></body></html>
