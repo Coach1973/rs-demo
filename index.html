@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 14 招示範</title>
+<title>反向技能書 16 招示範</title>
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box}
@@ -110,6 +110,26 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 @keyframes fl{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
 @keyframes cu{from{transform:translateY(100%)}to{transform:translateY(-100%)}}
 /* 14 */
+.s15{position:absolute;inset:0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.s15 .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sun2)}
+.s15 .hd button{padding:2px 12px;font-size:18px}
+.s15 .wk,.s15 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.s15 .wk{color:#9c8f74;font-size:15px}
+.s15 .days span{position:relative;padding:3px 0;border-radius:8px;line-height:1.35}
+.s15 .days .ev{background:rgba(255,184,28,.22);color:var(--sun2);font-weight:700;cursor:pointer}
+.s15 .days .ev::after{content:"";position:absolute;left:50%;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--sun)}
+.s15 .days .ev.on{background:var(--sun);color:#1E1A14}
+.s15 .days .td{outline:2px solid #F6EEDC}
+.s15 .tip{min-height:28px;color:#F6EEDC;font-size:17px;line-height:1.4}
+.s15 .tip a{color:var(--sun2)}
+.s16{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.s16 .tags{display:flex;flex-wrap:wrap;gap:6px}
+.s16 .tags button{font-size:16px;padding:3px 10px;background:#3a2d18;color:#F6EEDC;border:1px solid #6b5a3a}
+.s16 .tags button.on{background:var(--sun);color:#1E1A14;border-color:var(--sun)}
+.s16 .tags small{opacity:.75;margin-left:3px}
+.s16 ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;overflow:auto}
+.s16 li{background:#2a2216;border-radius:8px;padding:4px 10px}
+.s16 .url{font-size:15px;color:#9c8f74;word-break:break-all}
 .s14{position:absolute;inset:0;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:center}
 .s14 .im{aspect-ratio:4/3;border-radius:10px;background:var(--c);overflow:hidden}
 .s14 .im i{display:block;width:100%;height:100%;background:linear-gradient(135deg,#fff3,#0003),var(--c);opacity:0;transition:opacity .6s}
@@ -119,7 +139,7 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">14 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">16 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -171,9 +191,33 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 <div class="card"><div class="screen"><div class="s14" id="s14"></div></div>
 <div class="cap"><h2>⑭ 圖片清單防跳版</h2><p>先用主色佔好位置，圖載入後淡入，整頁不會往下跳</p><button id="b14">模擬載入</button></div></div>
 
+<div class="card"><div class="screen"><div class="s15" id="s15"><div class="hd"><button id="p15" aria-label="上個月">‹</button><span id="m15"></span><button id="n15" aria-label="下個月">›</button></div><div class="wk"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="days" id="d15"></div><div class="tip" id="t15"></div></div></div>
+<div class="cap"><h2>⑮ 活動行事曆</h2><p>點月份切換，有活動的日子打點；點日期直接看活動、一鍵去報名（手機也能點，不靠滑鼠停留）</p></div></div>
+
+<div class="card"><div class="screen"><div class="s16"><div class="tags" id="g16"></div><ul id="l16"></ul><div class="url" id="u16"></div></div></div>
+<div class="cap"><h2>⑯ 篩選記在網址＋熱門標籤自動長出</h2><p>標籤依數量自動排出來；選了哪一類會寫進網址，轉傳給別人打開就是同一個篩選結果</p><button id="b16">一鍵分享這個篩選</button></div></div>
+
 </div></div></div>
 <script>
 const $=s=>document.querySelector(s);
+/* 15 活動行事曆（拆自 khcda.org，改成點擊也能看、手機可用） */
+(function(){const EV=[['2026-11-28','11/28 線上分享會（新媒體協會）','https://event.bymyway.com/curated/nmda-1128/'],['2026-12-02','用 AI 優化個人形象','https://event.bymyway.com/curated/ai-image1202/'],['2026-12-06','秋瑩姐的金門私廚 × AI 餐桌','https://event.bymyway.com/curated/kinmen-kitchen-1206/'],['2027-01-23','婦女再就業補助說明會','https://event.bymyway.com/curated/women-reepmployment/'],['2027-02-24','婦女再就業補助說明會','https://event.bymyway.com/curated/women-reepmployment/']];
+ const now=new Date();let y=now.getFullYear(),m=now.getMonth();const pad=n=>String(n).padStart(2,'0');
+ function draw(){$('#m15').textContent=y+' 年 '+(m+1)+' 月';const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h='';for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=n;d++){const k=y+'-'+pad(m+1)+'-'+pad(d),ev=EV.filter(e=>e[0]===k),td=d===now.getDate()&&m===now.getMonth()&&y===now.getFullYear();h+=`<span class="${ev.length?'ev':''}${td?' td':''}" data-k="${k}">${d}</span>`}
+  $('#d15').innerHTML=h;$('#t15').textContent=EV.some(e=>e[0].startsWith(y+'-'+pad(m+1)))?'有底色、有小點的日子就是有活動，點一下看是什麼':'這個月沒有活動，按 › 看下個月'}
+ $('#d15').onclick=e=>{const t=e.target.closest('.ev');if(!t)return;document.querySelectorAll('#d15 .on').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('#t15').innerHTML=EV.filter(x=>x[0]===t.dataset.k).map(x=>`${x[1]}　<a href="${x[2]}" target="_blank" rel="noopener">去報名 →</a>`).join('<br>')};
+ $('#p15').onclick=()=>{m--;if(m<0){m=11;y--}draw()};$('#n15').onclick=()=>{m++;if(m>11){m=0;y++}draw()};draw()})();
+/* 16 篩選記在網址＋熱門標籤自動長出＋一鍵分享 */
+(function(){const IT=[['AI 生圖入門','AI'],['LINE 官方帳號經營','行銷'],['短影音腳本','行銷'],['AI 簡報速成','AI'],['團隊溝通工作坊','溝通'],['說故事成交','行銷'],['AI 客服機器人','AI'],['品牌定位','行銷'],['向上管理','溝通']];
+ const cnt={};IT.forEach(i=>cnt[i[1]]=(cnt[i[1]]||0)+1);const tags=['全部'].concat(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]));
+ const get=()=>new URLSearchParams(location.hash.slice(1)).get('tag')||'全部';
+ function draw(){const t=get();$('#g16').innerHTML=tags.map(g=>`<button class="${g===t?'on':''}" data-t="${g}">${g}<small>${g==='全部'?IT.length:cnt[g]}</small></button>`).join('');
+  $('#l16').innerHTML=IT.filter(i=>t==='全部'||i[1]===t).map(i=>`<li>${i[0]}</li>`).join('');$('#u16').textContent='網址：…/rs-demo/'+(t==='全部'?'':'#tag='+t)}
+ $('#g16').onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'',b.dataset.t==='全部'?location.pathname:'#tag='+encodeURIComponent(b.dataset.t));draw()};
+ $('#b16').onclick=async()=>{const d={title:'反向技能書 ⑯ 示範',url:location.href};try{if(navigator.share&&navigator.canShare&&navigator.canShare(d)){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(location.href);$('#b16').textContent='連結已複製！'}catch(e){$('#b16').textContent='請長按網址列複製'}setTimeout(()=>$('#b16').textContent='一鍵分享這個篩選',1800)};
+ addEventListener('hashchange',draw);draw()})();
 /* 1 */
 const r1=$('#r1');r1.oninput=()=>{const v=r1.value/100;$('#car1').style.setProperty('--r',(v*180)+'deg');$('#t1').style.setProperty('--o',v>.6?(v-.6)/.4:0)};
 /* 2 */

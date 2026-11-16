@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>⑨ 滾輪數字</title><link rel="stylesheet" href="base.css">
 <style>body{display:grid;place-items:center;min-height:100vh;text-align:center}.g{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}.w{height:120px;width:78px;overflow:hidden;background:#fff;border-radius:14px;color:#1E1A14}.w div{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.w span{display:block;height:120px;font:900 100px/120px "Noto Sans TC",sans-serif}.u{color:#FFD65C;margin-bottom:30px}.sep{font:900 80px/120px sans-serif}</style></head><body>
-<a class="back" href="./">← 回 14 招</a><div class="bar"><button id="r">再滾一次</button></div>
+<a class="back" href="./">← 回 16 招</a><div class="bar"><button id="r">再滾一次</button></div>
 <main id="m"></main>
 <script>const items=[['2026','年成立'],['300','服務家數'],['98','滿意度 %']];
 function run(){document.getElementById('m').innerHTML=items.map(([n,u])=>`<div class="g">${n.split('').map(()=>`<div class="w"><div>${[0,1,2,3,4,5,6,7,8,9].map(d=>`<span>${d}</span>`).join('')}</div></div>`).join('')}</div><div class="u">${u}</div>`).join('');
