@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 16 招示範</title>
+<title>反向技能書 17 招示範</title>
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box}
@@ -122,6 +122,11 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s15 .days .td{outline:2px solid #F6EEDC}
 .s15 .tip{min-height:28px;color:#F6EEDC;font-size:17px;line-height:1.4}
 .s15 .tip a{color:var(--sun2)}
+.s17{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px;overflow:auto}
+.s17 .m{max-width:85%;padding:8px 12px;border-radius:14px;line-height:1.5}
+.s17 .u{align-self:flex-end;background:#E8A33D;color:#2B2416}
+.s17 .a{align-self:flex-start;background:#3a2d18;color:#F6EEDC}
+.s17 .hum{align-self:flex-start;font-size:15px;color:#E8A33D}
 .s16{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px}
 .s16 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .s16 .tags button{font-size:16px;padding:3px 10px;background:#3a2d18;color:#F6EEDC;border:1px solid #6b5a3a}
@@ -139,7 +144,7 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">16 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">17 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -197,6 +202,9 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 <div class="card"><div class="screen"><div class="s16"><div class="tags" id="g16"></div><ul id="l16"></ul><div class="url" id="u16"></div></div></div>
 <div class="cap"><h2>⑯ 篩選記在網址＋熱門標籤自動長出</h2><p>標籤依數量自動排出來；選了哪一類會寫進網址，轉傳給別人打開就是同一個篩選結果</p><button id="b16">一鍵分享這個篩選</button></div></div>
 
+<div class="card"><div class="screen"><div class="s17" id="s17"><div class="m a">您好，我是這個網頁的 AI 客服，問我這頁裡的任何事。</div></div></div>
+<div class="cap"><h2>⑰ AI 客服（一行掛上）</h2><p>只回答這個網頁自己的內容，答不出來就請真人；後台記到訪與熱門問題。（這裡是示範對話，真的客服見<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener" style="color:#E8A33D">人才軍火庫</a>右下角）</p><button id="b17">問一題</button></div></div>
+
 </div></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -218,6 +226,7 @@ const $=s=>document.querySelector(s);
  $('#b16').onclick=async()=>{const d={title:'反向技能書 ⑯ 示範',url:location.href};try{if(navigator.share&&navigator.canShare&&navigator.canShare(d)){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(location.href);$('#b16').textContent='連結已複製！'}catch(e){$('#b16').textContent='請長按網址列複製'}setTimeout(()=>$('#b16').textContent='一鍵分享這個篩選',1800)};
  addEventListener('hashchange',draw);draw()})();
+ (()=>{const Q=[['誰可以教簡報？','這頁裡有 3 位簡報老師，您可以先看「簡報」分類。'],['費用多少？','這頁沒有寫費用，我不亂猜。'],['怎麼報名？','按頁面上的「立即報名」填表即可。']];let k=0;$('#b17').onclick=()=>{const q=Q[k%3];k++;const s=$('#s17');s.insertAdjacentHTML('beforeend','<div class="m u">'+q[0]+'</div><div class="m a">'+q[1]+'</div>'+(q[1].includes('不亂猜')?'<div class="hum">👉 找真人（LINE）</div>':''));s.scrollTop=s.scrollHeight}})();
 /* 1 */
 const r1=$('#r1');r1.oninput=()=>{const v=r1.value/100;$('#car1').style.setProperty('--r',(v*180)+'deg');$('#t1').style.setProperty('--o',v>.6?(v-.6)/.4:0)};
 /* 2 */
