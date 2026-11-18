@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 22 招示範</title>
+<title>反向技能書 27 招示範</title>
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box}
@@ -187,11 +187,50 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .nw{white-space:nowrap}
 @media (max-width:440px){.s18{grid-template-columns:150px 1fr;gap:10px}.s18 svg{width:150px;height:150px}}
 @media (prefers-reduced-motion:reduce){.s18 .bar i{animation:none}}
+
+/* 23 翻牌 */
+.s23{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.fd{display:flex;gap:6px}.fdg{display:grid;gap:4px;justify-items:center;font-size:15px;color:#D8CBB0}
+.fl{position:relative;width:46px;height:68px;border-radius:9px;color:#f4f4f4;background:#26282c;box-shadow:0 3px 0 #111216,0 10px 18px rgba(0,0,0,.35);font-size:42px;font-weight:760;line-height:1;font-variant-numeric:tabular-nums;perspective:300px}
+.fl::after{content:"";position:absolute;z-index:5;top:50%;left:0;right:0;height:1px;background:rgba(0,0,0,.75)}
+.fl .f,.fl .lf{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:9px;backface-visibility:hidden}
+.fl .t,.fl .lo{clip-path:inset(0 0 50% 0);background:linear-gradient(#35383d,#2b2d31)}
+.fl .b,.fl .ln{clip-path:inset(50% 0 0 0);background:linear-gradient(#24262a,#303237)}
+.fl .lf{z-index:4}
+.fl.go .lo{transform-origin:center;animation:ft 300ms cubic-bezier(.45,0,.7,.45) forwards}
+.fl.go .ln{transform:rotateX(90deg);transform-origin:center;animation:fb 300ms 290ms cubic-bezier(.2,.65,.35,1) forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}@keyframes fb{to{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.fl.go .lo,.fl.go .ln{animation:none!important}}
+/* 24 問 GPT */
+.s24{position:absolute;inset:0;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:16px;overflow:auto}
+.s24 .q{position:relative;display:flex}
+.s24 .q a{flex:1;min-height:44px;display:flex;align-items:center;padding:6px 40px 6px 12px;border:1px solid #6B5F49;border-radius:10px;background:#1f1a12;color:#F6EEDC;text-decoration:none;font-weight:700}
+.s24 .q a:hover{border-color:#FFD65C}
+.s24 .q button{position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:4px 8px;font-size:13px;border-radius:8px;border:0;background:#3a2d18;color:#FFD65C;cursor:pointer}
+.s24 .msg{min-height:20px;color:#FFD65C;font-size:14px}
+.s24 textarea{width:100%;height:60px;background:#0f0c08;color:#F6EEDC;border:1px solid #FFD65C;border-radius:8px;font-size:13px}
+/* 25 第一次動手才載入 */
+.s25{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px}
+.s25 .lg{flex:1;overflow:auto;background:#0f0c08;border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.6;color:#D8CBB0}
+.s25 canvas{height:60px;width:100%;border-radius:8px;background:#0f0c08}
+/* 26 語系 */
+.s26{position:absolute;inset:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.s26 .bx{background:#F6EEDC;color:#2B2416;border-radius:12px;padding:10px 12px;flex:1}
+.s26 .bx h4{margin:0 0 4px;font-size:22px}
+.s26 .mt{font-size:13px;color:#8a7a5a;margin-top:6px}
+/* 27 下載 */
+.s27{position:absolute;inset:0;padding:8px 12px;display:flex;flex-direction:column;gap:4px;font-size:16px;overflow:auto}
+.s27 .dl{display:flex;align-items:center;gap:8px;background:#1f1a12;border:1px solid #3a2d18;border-radius:10px;padding:3px 10px}
+.s27 .dl span{flex:1;font-weight:700}
+.s27 .dl small{display:block;color:#8a7a5a;font-weight:400;font-size:12px;line-height:1.2;word-break:break-all}
+.s27 .dl a{padding:4px 12px;border-radius:99px;background:#E8A33D;color:#2B2416;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.s27 .dl a[aria-disabled=true]{background:#3a2d18;color:#8a7a5a;cursor:not-allowed}
+.s27 .cnt{color:#FFD65C;font-size:15px}
 </style>
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">22 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">27 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -267,6 +306,22 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 <div class="card"><div class="screen"><div class="s22"><div class="today" id="d22"></div><table><tbody id="t22"></tbody></table><a class="go" id="g22">立即報名</a></div></div>
 <div class="cap"><h2>㉒ 場次過期自動變「已結束」</h2><p>拖滑桿假裝日子往後過：過期的場次自動變灰，全部過了就出現「新梯次即將公布」、報名鈕停用</p><input type="range" id="r22" min="0" max="120" value="0" aria-label="往後幾天"></div></div>
 
+<div class="card"><div class="screen"><div class="s23"><div class="fd"><div class="fdg"><div class="fd" id="fdd"></div>天</div><div class="fdg"><div class="fd" id="fdh"></div>時</div></div><div id="fl23" style="position:absolute;left:-9999px" aria-live="polite"></div></div></div>
+<div class="cap"><h2>㉓ 翻牌計數器</h2><p>只有變的那幾位會翻，沒變的不動（試試 +1 小時，再試試 +11 小時）</p><div class="row"><button id="p1">+1 小時</button><button id="p11">+11 小時</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="s24" id="s24"></div></div>
+<div class="cap"><h2>㉔ 一鍵問 GPT 的問題按鈕</h2><p>點按鈕開 ChatGPT（問題已預填，夾帶官方事實）；右邊「複製」是備援，複製失敗會展開文字框</p></div></div>
+
+<div class="card"><div class="screen"><div class="s25"><div class="lg" id="lg25">重特效尚未載入。請在這張卡上滾滾輪、碰一下、或按 空白鍵／方向鍵 ↓。</div><canvas id="cv25"></canvas></div></div>
+<div class="cap"><h2>㉕ 第一次動手才載入重特效</h2><p>打開頁面時不載；第一次互動才載一次，而且只載一次</p><button id="b25">重來一次</button></div></div>
+
+<div class="card"><div class="screen"><div class="s26"><div class="row" id="lb26"><button data-l="zh-TW">繁中</button><button data-l="en">English</button><button data-l="ja">日本語</button><button data-l="auto">自動偵測</button></div><div class="bx"><h4 id="h26"></h4><div id="p26"></div><div class="mt" id="m26"></div></div></div></div>
+<div class="cap"><h2>㉖ 依瀏覽器語言自動換語系</h2><p>讀瀏覽器語言偏好：繁中（含港澳）顯示中文、日文顯示日文、其他顯示英文；標題與分享描述一起換</p></div></div>
+
+<div class="card"><div class="screen"><div class="s27" id="s27"></div></div>
+<div class="cap"><h2>㉗ 下載按鈕：檢查過才亮</h2><p>網址要先過檢查；沒通過或沒設定就變灰「即將推出」。點下載會記一次、顯示「已下載 N 次」</p></div></div>
+
+
 
 </div></div></div>
 <script>
@@ -336,6 +391,42 @@ const $=s=>document.querySelector(s);
   let h='',next=null;S.forEach(([d,n])=>{const past=end(d)<now;if(!past&&!next)next=d;h+=`<tr class="${past?'past':''}"><td>${d}</td><td>${n}</td><td><span class="st">${past?'已結束':'報名中'}</span></td></tr>`});
   if(!next)h+='<tr class="soon"><td colspan="3">新梯次即將公布，開放報名時會通知</td></tr>';$('#t22').innerHTML=h;const g=$('#g22');g.classList.toggle('off',!next);g.textContent=next?'立即報名（最近場次 '+next+'）':'新梯次即將公布';g.setAttribute('aria-disabled',String(!next))}
  $('#r22').oninput=draw;draw()})();
+/* 23 翻牌計數器 */
+(function(){let cur={d:35,h:12};const dd=$('#fdd'),hh=$('#fdh'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const digs=(n,l)=>String(n).padStart(l,'0').split('');
+ function mk(v){const e=document.createElement('div');e.className='fl';e.dataset.v=v;e.innerHTML=`<div class="f t">${v}</div><div class="f b">${v}</div>`;return e}
+ function render(box,a){box.replaceChildren(...a.map(mk))}
+ function flip(el,nv){if(el.dataset.v===nv)return;const ov=el.dataset.v;el.dataset.v=nv;el.querySelectorAll('.f').forEach(f=>f.textContent=nv);if(rm)return;
+  const lo=document.createElement('div'),ln=document.createElement('div');lo.className='lf lo';ln.className='lf ln';lo.textContent=ov;ln.textContent=nv;el.append(lo,ln);el.classList.add('go');setTimeout(()=>{lo.remove();ln.remove();el.classList.remove('go')},620)}
+ function upd(box,prev,next){if(prev.length!==next.length||box.children.length!==next.length){render(box,next);return}next.forEach((v,i)=>{if(prev[i]!==v)flip(box.children[i],v)})}
+ function say(){$('#fl23').textContent='已累計 '+cur.d+' 天 '+cur.h+' 小時'}
+ render(dd,digs(cur.d,4));render(hh,digs(cur.h,2));say();
+ function add(n){const pd=digs(cur.d,4),ph=digs(cur.h,2);let t=cur.d*24+cur.h+n;cur={d:Math.floor(t/24),h:t%24};upd(dd,pd,digs(cur.d,4));upd(hh,ph,digs(cur.h,2));say()}
+ $('#p1').onclick=()=>add(1);$('#p11').onclick=()=>add(11)})();
+/* 24 一鍵問 GPT */
+(function(){const Q=[['我是新手，完全不懂網站','我的顧慮是：我是新手，完全不懂網站。\n我們的官方說明：本服務 0% 抽成、0 元維護費，所有設定可用對話完成。\n請用白話幫我評估適不適合。'],['我不想改顏色字體都要收費','我的顧慮是：我不想每改一個顏色或字體就被收費。\n我們的官方說明：改版面不另外收費。\n請幫我判斷這樣合理嗎。'],['我不想學後台','我的顧慮是：我不想學後台操作。\n我們的官方說明：直接用對話請 AI 幫你改。\n請說明我實際要做哪幾步。']];
+ const box=$('#s24');box.innerHTML=Q.map((q,i)=>`<div class="q"><a href="https://chatgpt.com/?q=${encodeURIComponent(q[1])}" target="_blank" rel="noopener noreferrer">💬 ${q[0]}</a><button data-i="${i}" aria-label="複製問題：${q[0]}">複製</button></div>`).join('')+'<div class="msg" id="mg24" aria-live="polite"></div><div id="ta24"></div>';
+ box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const q=Q[+b.dataset.i];$('#ta24').innerHTML='';try{await navigator.clipboard.writeText(q[1]);$('#mg24').textContent='已複製';setTimeout(()=>$('#mg24').textContent='',1600)}catch(x){$('#mg24').textContent='無法自動複製，請選取下面的文字複製';const t=document.createElement('textarea');t.readOnly=true;t.value=q[1];t.onfocus=()=>t.select();$('#ta24').appendChild(t)}}})();
+/* 25 第一次動手才載入重特效 */
+(function(){const card=$('#lg25').closest('.card'),lg=$('#lg25'),cv=$('#cv25'),x=cv.getContext('2d');let loaded=false,io=null,tm=0;
+ const log=s=>{lg.innerHTML+='<br>'+s;lg.scrollTop=lg.scrollHeight};
+ const ok=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function off(){card.removeEventListener('wheel',load);card.removeEventListener('touchstart',load);card.removeEventListener('keydown',key);io&&io.disconnect()}
+ function key(e){if(['ArrowDown','PageDown','End',' '].includes(e.key))load()}
+ async function load(){if(loaded||!ok())return;loaded=true;off();log('✅ 偵測到第一次互動，開始載入重特效（只載這一次）…');await new Promise(r=>setTimeout(r,700));log('🎉 載入完成，動畫開始。');
+  const W=cv.width=cv.clientWidth,H=cv.height=cv.clientHeight;let t=0;(function fr(){t+=.04;x.clearRect(0,0,W,H);for(let i=0;i<30;i++){x.fillStyle='rgba(255,214,92,.8)';x.beginPath();x.arc((i*W/30+t*40)%W,H/2+Math.sin(t+i*.5)*18,3,0,7);x.fill()}tm=requestAnimationFrame(fr)})()}
+ function arm(){loaded=false;cancelAnimationFrame(tm);x.clearRect(0,0,cv.width,cv.height);lg.innerHTML='重特效尚未載入。請在這張卡上滾滾輪、碰一下、或按 空白鍵／方向鍵 ↓。';card.tabIndex=0;card.addEventListener('wheel',load,{passive:true,once:true});card.addEventListener('touchstart',load,{passive:true,once:true});card.addEventListener('keydown',key)}
+ $('#b25').onclick=arm;arm()})();
+/* 26 依瀏覽器語言自動換語系 */
+(function(){const C={'zh-TW':{t:'抓到詐騙，換我們主動出擊',p:'設定一次，AI 代你回覆，詐騙集團只能浪費時間。',m:'頁面標題、分享描述也一起換成繁體中文'},en:{t:'Turn the tables on scammers',p:'Set it up once. AI replies for you and wastes their time.',m:'The title and share description switch to English too'},ja:{t:'詐欺師に、時間を使わせよう',p:'一度設定すれば、AIが代わりに返信します。',m:'タイトルと共有の説明も日本語に切り替わります'}};
+ function resolve(l){l=(Array.isArray(l)?l[0]:l)||'en';l=String(l).toLowerCase();if(['zh-tw','zh-hk','zh-mo','zh-hant'].includes(l)||l.startsWith('zh-hant-'))return'zh-TW';if(l==='ja'||l.startsWith('ja-'))return'ja';return'en'}
+ function show(k){const real=resolve(navigator.languages&&navigator.languages.length?navigator.languages:navigator.language),loc=k==='auto'?real:k;$('#h26').textContent=C[loc].t;$('#p26').textContent=C[loc].p;$('#m26').textContent=(k==='auto'?'你的瀏覽器語言：'+(navigator.languages||[navigator.language])[0]+' → ':'')+C[loc].m;document.documentElement.lang=loc==='zh-TW'?'zh-Hant':loc}
+ $('#lb26').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.l)};show('auto')})();
+/* 27 下載按鈕 */
+(function(){const CFG=[['Windows','https://example.com/files/setup.exe'],['macOS（Apple 晶片）','/downloads/app-m1.dmg'],['macOS（Intel）',''],['惡意網址（會被擋）','//evil.example/x.exe']];let n=235;
+ function safe(v){if(typeof v!=='string'||!v.trim())return null;const c=v.trim();if(c.startsWith('//')||c.includes('\\'))return null;if(!/^[a-z][a-z\d+.-]*:/i.test(c)){try{const u=new URL(c,'https://x.invalid/');return u.origin==='https://x.invalid'?c:null}catch(e){return null}}try{const u=new URL(c);return u.protocol==='https:'?u.href:null}catch(e){return null}}
+ const box=$('#s27');box.innerHTML=CFG.map((c,i)=>{const h=safe(c[1]);return `<div class="dl"><span>${c[0]}<small>${c[1]||'（沒設定）'}</small></span><a data-i="${i}" ${h?'':'aria-disabled="true"'}>${h?'下載':'即將推出'}</a></div>`}).join('')+'<div class="cnt" id="c27">已下載 '+n+' 次</div>';
+ box.onclick=e=>{const a=e.target.closest('a');if(!a||a.getAttribute('aria-disabled')==='true')return;n++;$('#c27').textContent='已下載 '+n+' 次（示範：這裡不真的下載）'}})();
 /* 1 */
 const r1=$('#r1');r1.oninput=()=>{const v=r1.value/100;$('#car1').style.setProperty('--r',(v*180)+'deg');$('#t1').style.setProperty('--o',v>.6?(v-.6)/.4:0)};
 /* 2 */
