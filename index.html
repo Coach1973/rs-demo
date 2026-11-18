@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 17 招示範</title>
+<title>反向技能書 22 招示範</title>
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box}
@@ -140,11 +140,58 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s14 .im i{display:block;width:100%;height:100%;background:linear-gradient(135deg,#fff3,#0003),var(--c);opacity:0;transition:opacity .6s}
 .s14 .im.ok i{opacity:1}
 .tag{display:inline-block;background:var(--soft);color:#8A5A00;border-radius:999px;padding:0 12px;font-weight:700;font-size:20px}
+
+/* 18 模型圖 */
+.s18{position:absolute;inset:0;display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:10px 14px}
+.s18 svg{width:200px;height:200px}
+.s18 path{fill:rgba(255,214,92,.12);stroke:#14110c;stroke-width:3;cursor:pointer;transition:fill .25s}
+.s18 path.on,.s18 path:hover{fill:#E8A33D}
+.s18 text{fill:#F6EEDC;font-size:15px;font-weight:700;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.s18 .ctr{fill:#2B2416}
+.s18 .d b{display:block;color:#FFD65C;font-size:20px}
+.s18 .d span{font-size:17px;line-height:1.5;color:#D8CBB0}
+.s18 .bar{height:3px;background:#3a2d18;border-radius:3px;margin-top:10px;overflow:hidden}
+.s18 .bar i{display:block;height:100%;background:#FFD65C;transform-origin:left;animation:b18 4s linear}
+.s18.manual .bar{visibility:hidden}
+@keyframes b18{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 19 段落導覽 */
+.s19{position:absolute;inset:0;overflow:auto;scroll-behavior:smooth}
+.s19 section{height:240px;padding:18px 70px 18px 18px;font-size:18px;color:#D8CBB0;border-bottom:1px dashed #3a2d18}
+.s19 section h4{margin:0 0 6px;color:#FFD65C;font-size:22px}
+.nav19{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:2}
+.nav19 a{display:flex;align-items:center;justify-content:flex-end;gap:8px;cursor:pointer}
+.nav19 i{width:8px;height:8px;border-radius:50%;background:#6B5F49;transition:.25s}
+.nav19 a.on i{height:22px;border-radius:5px;background:linear-gradient(#FFD65C,#E8A33D)}
+.nav19 span{font-size:14px;background:#F6EEDC;color:#2B2416;border-radius:99px;padding:1px 8px;opacity:0;transition:.2s;white-space:nowrap}
+.nav19 a.on span,.nav19:hover span{opacity:1}
+.top19{position:absolute;right:12px;bottom:10px;width:36px;height:36px;border-radius:50%;border:0;background:#E8A33D;color:#2B2416;font-size:18px;opacity:0;transition:.25s;cursor:pointer;z-index:2}
+.top19.show{opacity:1}
+/* 20 細線 */
+#cv20{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(135deg,#1c2a3a,#14110c)}
+/* 21 不留孤字 */
+.s21{position:absolute;inset:0;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.s21 div{background:#F6EEDC;color:#2B2416;border-radius:12px;padding:10px 12px}
+.s21 small{display:block;font-size:14px;color:#8a7a5a;margin-bottom:4px}
+.s21 h4{margin:0;font-size:24px;line-height:1.4;width:var(--w21,190px)}
+/* 22 場次過期 */
+.s22{position:absolute;inset:0;padding:10px 14px;font-size:17px;display:flex;flex-direction:column;gap:6px}
+.s22 .today{color:#FFD65C}
+.s22 table{width:100%;border-collapse:collapse}
+.s22 td{padding:5px 6px;border-bottom:1px solid #3a2d18}
+.s22 tr.past td{color:#6B5F49;text-decoration:line-through}
+.s22 .st{font-size:14px;padding:1px 8px;border-radius:99px;background:#E8A33D;color:#2B2416;text-decoration:none;display:inline-block}
+.s22 tr.past .st{background:#3a2d18;color:#8a7a5a}
+.s22 tr.soon td{color:#FFD65C;text-align:center}
+.s22 .go{align-self:flex-start;padding:4px 14px;border-radius:99px;background:#E8A33D;color:#2B2416;font-weight:700}
+.s22 .go.off{background:#3a2d18;color:#8a7a5a}
+.nw{white-space:nowrap}
+@media (max-width:440px){.s18{grid-template-columns:150px 1fr;gap:10px}.s18 svg{width:150px;height:150px}}
+@media (prefers-reduced-motion:reduce){.s18 .bar i{animation:none}}
 </style>
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">17 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">22 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -205,6 +252,22 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 <div class="card"><div class="screen"><div class="s17" id="s17"><div class="m a">您好，我是這個網頁的 AI 客服，問我這頁裡的任何事。</div></div></div>
 <div class="cap"><h2>⑰ AI 客服（一行掛上）</h2><p>只回答這個網頁自己的內容，答不出來就請真人；後台記到訪與熱門問題。（這裡是示範對話，真的客服見<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener" style="color:#E8A33D">人才軍火庫</a>右下角）</p><button id="b17">問一題</button></div></div>
 
+<div class="card"><div class="screen"><div class="s18" id="s18"><svg viewBox="0 0 200 200" id="w18" role="group" aria-label="六大能力"></svg><div class="d"><b id="t18"></b><span id="x18"></span><div class="bar"><i id="r18"></i></div></div></div></div>
+<div class="cap"><h2>⑱ 會自己轉的模型圖</h2><p>每 4 秒自動換一塊、細線跑進度；滑過或點一下就停下來，改成自己看</p><button id="b18">重新自動播放</button></div></div>
+
+<div class="card"><div class="screen"><div class="s19" id="s19"><section data-nav="開場"><h4>開場</h4>往下捲這個小視窗，右邊的點會跟著亮。</section><section data-nav="課程內容"><h4>課程內容</h4>目錄是程式讀標題自己長出來的。</section><section data-nav="講師"><h4>講師</h4>滑過右邊的點會看到段落名稱。</section><section data-nav="場次"><h4>場次</h4>點一下點，平滑捲過去。</section><section data-nav="報名"><h4>報名</h4>捲遠了，右下角出現回到頂端。</section></div><nav class="nav19" id="n19"></nav><button class="top19" id="u19" aria-label="回到頂端">↑</button></div>
+<div class="cap"><h2>⑲ 段落導覽自動長出＋回到頂端</h2><p>右側小點是程式讀段落標題自己做的；捲到哪亮哪，點了就到</p></div></div>
+
+<div class="card"><div class="screen"><canvas id="cv20"></canvas></div>
+<div class="cap"><h2>⑳ 頁首細線動畫</h2><p>三種線條背景：星點連線、等高線、地平線；只在看得到時才畫</p><div class="row"><button data-f="net">星點連線</button><button data-f="contour">等高線</button><button data-f="horizon">地平線</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="s21"><div><small>一般</small><h4 id="a21">覺察情緒，陪伴團隊一起走得更遠</h4></div><div><small>㉑ 不留孤字</small><h4 id="c21">覺察情緒，陪伴團隊一起走得更遠</h4></div></div></div>
+<div class="cap"><h2>㉑ 中文標題不留孤字</h2><p>拖滑桿改標題寬度：左邊最後一行常只剩一兩個字，右邊最後幾個字會整組一起換行</p><input type="range" id="w21" min="150" max="240" value="190" aria-label="標題寬度"></div></div>
+
+<div class="card"><div class="screen"><div class="s22"><div class="today" id="d22"></div><table><tbody id="t22"></tbody></table><a class="go" id="g22">立即報名</a></div></div>
+<div class="cap"><h2>㉒ 場次過期自動變「已結束」</h2><p>拖滑桿假裝日子往後過：過期的場次自動變灰，全部過了就出現「新梯次即將公布」、報名鈕停用</p><input type="range" id="r22" min="0" max="120" value="0" aria-label="往後幾天"></div></div>
+
+
 </div></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -227,6 +290,52 @@ const $=s=>document.querySelector(s);
   try{await navigator.clipboard.writeText(location.href);$('#b16').textContent='連結已複製！'}catch(e){$('#b16').textContent='請長按網址列複製'}setTimeout(()=>$('#b16').textContent='一鍵分享這個篩選',1800)};
  addEventListener('hashchange',draw);draw()})();
  (()=>{const Q=[['誰可以教簡報？','這頁裡有 3 位簡報老師，您可以先看「簡報」分類。'],['費用多少？','這頁沒有寫費用，我不亂猜。'],['怎麼報名？','按頁面上的「立即報名」填表即可。']];let k=0;$('#b17').onclick=()=>{const q=Q[k%3];k++;const s=$('#s17');s.insertAdjacentHTML('beforeend','<div class="m u">'+q[0]+'</div><div class="m a">'+q[1]+'</div>'+(q[1].includes('不亂猜')?'<div class="hum">👉 找真人（LINE）</div>':''));s.scrollTop=s.scrollHeight}})();
+/* 18 會自己轉的模型圖（拆自 cocreate.coach：圖片＋透明扇形；這裡直接畫扇形示範） */
+(function(){const N=['自我認知','他人認知','真誠表達','情感推理','自我管理','積極影響'],D=['看清楚自己的情緒怎麼影響決定','感受別人的情緒，調整說話方式','說出真實想法，也照顧對方','用情緒當線索，做更好的判斷','壓力來時穩住自己','用情緒帶動團隊往前'];
+ const w=$('#w18'),R=95,r=38,c=100,pt=(a,rad)=>[(c+rad*Math.cos(a)).toFixed(1),(c+rad*Math.sin(a)).toFixed(1)];let h='';
+ N.forEach((n,i)=>{const a0=-Math.PI/2+i*Math.PI/3,a1=a0+Math.PI/3,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r),[tx,ty]=pt((a0+a1)/2,(R+r)/2);
+  h+=`<path data-i="${i}" tabindex="0" d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 0 0 ${x3},${y3}Z"/><text x="${tx}" y="${ty}">${i+1}</text>`});
+ w.innerHTML=h+'<circle cx="100" cy="100" r="34" fill="#F6EEDC"/><text class="ctr" x="100" y="100">情智</text>';
+ const box=$('#s18'),ps=w.querySelectorAll('path'),bar=$('#r18');let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,tm=null,vis=false;
+ function set(i){cur=i;ps.forEach(p=>p.classList.toggle('on',+p.dataset.i===i));$('#t18').textContent=String(i+1).padStart(2,'0')+'・'+N[i];$('#x18').textContent=D[i];bar.style.animation='none';bar.offsetWidth;bar.style.animation=''}
+ function run(){clearInterval(tm);if(auto&&vis)tm=setInterval(()=>set((cur+1)%6),4000)}
+ function pick(i){auto=false;clearInterval(tm);box.classList.add('manual');set(i)}
+ ps.forEach(p=>{p.addEventListener('click',()=>pick(+p.dataset.i));p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)pick(+p.dataset.i)});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(+p.dataset.i)}})});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;run()},{threshold:.3}).observe(box);
+ $('#b18').onclick=()=>{auto=true;box.classList.remove('manual');set((cur+1)%6);run()};set(0)})();
+/* 19 段落導覽自動長出 */
+(function(){const pane=$('#s19'),nav=$('#n19'),up=$('#u19'),secs=[...pane.querySelectorAll('[data-nav]')];
+ const as=secs.map(s=>{const a=document.createElement('a');a.innerHTML='<span>'+s.dataset.nav+'</span><i></i>';a.onclick=()=>pane.scrollTo({top:s.offsetTop,behavior:'smooth'});nav.appendChild(a);return a});
+ function upd(){const mid=pane.scrollTop+pane.clientHeight*.35;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=mid)k=i});as.forEach((a,i)=>a.classList.toggle('on',i===k));up.classList.toggle('show',pane.scrollTop>300)}
+ pane.addEventListener('scroll',upd,{passive:true});up.onclick=()=>pane.scrollTo({top:0,behavior:'smooth'});upd()})();
+/* 20 頁首細線動畫 */
+(function(){const cv=$('#cv20'),x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),TEAL=[62,184,193],BLUE=[90,150,220],GOLD=[255,200,77];let W,H,fx='net',st={},vis=false,t0=performance.now();
+ const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){const b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ const FX={net(t){if(!st.p){st.p=[];let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<46;i++)st.p.push([r(),r(),r()*6.28,.3+r()*.5,r()])}
+   const P=st.p.map(q=>[W*q[0]+Math.sin(t*.15*q[3]+q[2])*22,H*q[1]+Math.cos(t*.12*q[3]+q[2])*18]);
+   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<150){x.strokeStyle=rgba(BLUE,.55*(1-d/150));x.lineWidth=1;x.beginPath();x.moveTo(P[i][0],P[i][1]);x.lineTo(P[j][0],P[j][1]);x.stroke()}}
+   P.forEach((p,i)=>{const big=st.p[i][4]>.82;if(big){x.fillStyle=rgba(TEAL,.18+.12*Math.sin(t*1.4+st.p[i][2]));x.beginPath();x.arc(p[0],p[1],13,0,7);x.fill()}x.fillStyle=rgba(i%3?BLUE:TEAL,.9);x.beginPath();x.arc(p[0],p[1],big?4.2:2.6,0,7);x.fill()})},
+  contour(t){if(st.s==null)st.s=t;const r0=Math.max(H*.62,W*.42),cx=W*.7,cy=H*.98,b=Math.sin(t*.3)*r0*.07,rot=t*.05;
+   [[cx-r0*.5-b,0],[cx+r0*.5+b,1]].forEach(([c,j])=>{for(let i=0;i<20;i++){const q0=reduce?1:Math.min(1,Math.max(0,(t-st.s-i*.09)/1.8)),q=1-Math.pow(1-q0,3);if(q<=0)continue;const R=r0-i*5.5,w=.5+.5*Math.sin(t*.6-i*.35),g=(j?Math.PI*1.15:Math.PI*.15)+(j?-rot:rot),a0=g+.35,a1=a0+(Math.PI*2-.7)*q;
+    x.strokeStyle=`rgba(255,255,255,${((.16+.22*w)*(1-i/26)).toFixed(3)})`;x.lineWidth=.8;x.beginPath();x.arc(c,cy,R,a0,a1);x.stroke()}})},
+  horizon(t){const cx=W*.8,cy=H*1.95;for(let i=0;i<9;i++){const R=H*1.55+i*16,m=i/9;x.strokeStyle=rgba([TEAL[0]+(BLUE[0]-TEAL[0])*m|0,TEAL[1]+(BLUE[1]-TEAL[1])*m|0,TEAL[2]+(BLUE[2]-TEAL[2])*m|0],.6-i*.05);x.lineWidth=.8;x.beginPath();x.arc(cx,cy,R,Math.PI*1.22,Math.PI*1.78);x.stroke()}
+   const a=Math.PI*1.22+((t*.04)%1)*Math.PI*.56,R0=H*1.55,px=cx+R0*Math.cos(a),py=cy+R0*Math.sin(a),g=x.createRadialGradient(px,py,0,px,py,18);g.addColorStop(0,rgba(GOLD,.6));g.addColorStop(1,rgba(GOLD,0));x.fillStyle=g;x.beginPath();x.arc(px,py,18,0,7);x.fill();x.fillStyle=rgba(GOLD,.95);x.beginPath();x.arc(px,py,2.8,0,7);x.fill()}};
+ function frame(now){if(vis&&W){x.clearRect(0,0,W,H);FX[fx](reduce?0:(now-t0)/1000)}if(!reduce)requestAnimationFrame(frame)}
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fx=b.dataset.f;st={};if(reduce&&W){x.clearRect(0,0,W,H);FX[fx](0)}});
+ size();addEventListener('resize',size);new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(reduce&&vis){x.clearRect(0,0,W,H);FX[fx](0)}}).observe(cv);requestAnimationFrame(frame)})();
+/* 21 中文標題不留孤字 */
+(function(){function noOrphan(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode())if(n.data.trim())last=n;if(!last)return;
+  const s=last.data.replace(/\s+$/,''),k=/[，。、！？：；」）]$/.test(s)?5:4,tail=s.slice(-k);if(s.length<8||(tail.match(/[㐀-鿿]/g)||[]).length<2||/\s/.test(tail))return;
+  const after=last.splitText(s.length-k),sp=document.createElement('span');sp.className='nw';after.parentNode.insertBefore(sp,after);sp.appendChild(after)}
+ noOrphan($('#c21'));const r=$('#w21'),f=()=>document.querySelectorAll('.s21 h4').forEach(h=>h.style.setProperty('--w21',r.value+'px'));r.oninput=f;f()})();
+/* 22 場次過期自動變已結束 */
+(function(){const S=[['2026/11/28','線上分享會'],['2026/12/06','金門私廚 × AI 餐桌'],['2027/01/23–24','婦女再就業說明會'],['2027/02/24','AI 生圖入門']];
+ function end(s){const m=s.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})(?:[–-](\d{1,2}))?/);return m?new Date(+m[1],+m[2]-1,+(m[4]||m[3]),23,59,59):null}
+ function draw(){const now=new Date(Date.now()+$('#r22').value*864e5);$('#d22').textContent='今天：'+now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+(+$('#r22').value?'（假裝的）':'');
+  let h='',next=null;S.forEach(([d,n])=>{const past=end(d)<now;if(!past&&!next)next=d;h+=`<tr class="${past?'past':''}"><td>${d}</td><td>${n}</td><td><span class="st">${past?'已結束':'報名中'}</span></td></tr>`});
+  if(!next)h+='<tr class="soon"><td colspan="3">新梯次即將公布，開放報名時會通知</td></tr>';$('#t22').innerHTML=h;const g=$('#g22');g.classList.toggle('off',!next);g.textContent=next?'立即報名（最近場次 '+next+'）':'新梯次即將公布';g.setAttribute('aria-disabled',String(!next))}
+ $('#r22').oninput=draw;draw()})();
 /* 1 */
 const r1=$('#r1');r1.oninput=()=>{const v=r1.value/100;$('#car1').style.setProperty('--r',(v*180)+'deg');$('#t1').style.setProperty('--o',v>.6?(v-.6)/.4:0)};
 /* 2 */
