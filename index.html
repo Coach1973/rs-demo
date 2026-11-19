@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 27 招示範</title>
+<title>反向技能書 28 招示範</title>
+<link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
 *{box-sizing:border-box}
@@ -218,6 +219,11 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s26 .bx{background:#F6EEDC;color:#2B2416;border-radius:12px;padding:10px 12px;flex:1}
 .s26 .bx h4{margin:0 0 4px;font-size:22px}
 .s26 .mt{font-size:13px;color:#8a7a5a;margin-top:6px}
+/* 28 動態小圖示 */
+.s28{position:absolute;inset:0;padding:14px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-content:center;color:#FFD65C;text-align:center;font-size:14px;--ul-size:34px}
+.s28 span{display:block;color:#D8CBB0;font-size:13px;line-height:1.2;margin-top:2px}
+.s28 .sp{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:center;font-size:15px;color:#F6EEDC}
+.s28 .sp input{accent-color:#FFB81C;width:140px}
 /* 27 下載 */
 .s27{position:absolute;inset:0;padding:8px 12px;display:flex;flex-direction:column;gap:4px;font-size:16px;overflow:auto}
 .s27 .dl{display:flex;align-items:center;gap:8px;background:#1f1a12;border:1px solid #3a2d18;border-radius:10px;padding:3px 10px}
@@ -230,7 +236,7 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">27 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">28 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -323,7 +329,11 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 
 
+<div class="card"><div class="screen"><div class="s28" id="s28"></div></div>
+<div class="cap"><h2>㉘ 會動的小圖示（純 SVG＋CSS）</h2><p>拖滑桿調速度，點色塊換顏色；顏色跟文字走、速度一個變數。<a href="d28.html" style="color:#FFD65C">看全部 36 個 →</a></p></div></div>
+
 </div></div></div>
+<script src="ul-icons.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 /* 15 活動行事曆（拆自 khcda.org，改成點擊也能看、手機可用） */
@@ -422,6 +432,10 @@ const $=s=>document.querySelector(s);
  function resolve(l){l=(Array.isArray(l)?l[0]:l)||'en';l=String(l).toLowerCase();if(['zh-tw','zh-hk','zh-mo','zh-hant'].includes(l)||l.startsWith('zh-hant-'))return'zh-TW';if(l==='ja'||l.startsWith('ja-'))return'ja';return'en'}
  function show(k){const real=resolve(navigator.languages&&navigator.languages.length?navigator.languages:navigator.language),loc=k==='auto'?real:k;$('#h26').textContent=C[loc].t;$('#p26').textContent=C[loc].p;$('#m26').textContent=(k==='auto'?'你的瀏覽器語言：'+(navigator.languages||[navigator.language])[0]+' → ':'')+C[loc].m;document.documentElement.lang=loc==='zh-TW'?'zh-Hant':loc}
  $('#lb26').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.l)};show('auto')})();
+/* 28 動態小圖示 */
+(function(){const L=['scan','radar','notify','spark','prism','gear','verify','percent-ring','stream','hourglass','mail-send','bot'];
+ const b=document.getElementById('s28');b.innerHTML=L.map(k=>`<div>${ULI[k][1]}<span>${ULI[k][0]}</span></div>`).join('')+'<div class="sp">速度 <input type="range" min="0.5" max="3" step="0.5" value="1" id="r28"> <span id="v28" style="margin:0">1×</span></div>';
+ $('#r28').oninput=e=>{b.style.setProperty('--ul-speed',e.target.value);$('#v28').textContent=e.target.value+'×'};})();
 /* 27 下載按鈕 */
 (function(){const CFG=[['Windows','https://example.com/files/setup.exe'],['macOS（Apple 晶片）','/downloads/app-m1.dmg'],['macOS（Intel）',''],['惡意網址（會被擋）','//evil.example/x.exe']];let n=235;
  function safe(v){if(typeof v!=='string'||!v.trim())return null;const c=v.trim();if(c.startsWith('//')||c.includes('\\'))return null;if(!/^[a-z][a-z\d+.-]*:/i.test(c)){try{const u=new URL(c,'https://x.invalid/');return u.origin==='https://x.invalid'?c:null}catch(e){return null}}try{const u=new URL(c);return u.protocol==='https:'?u.href:null}catch(e){return null}}
