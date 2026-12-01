@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 28 招示範</title>
+<title>反向技能書 41 招示範</title>
 <link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
@@ -232,11 +232,102 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s27 .dl a{padding:4px 12px;border-radius:99px;background:#E8A33D;color:#2B2416;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
 .s27 .dl a[aria-disabled=true]{background:#3a2d18;color:#8a7a5a;cursor:not-allowed}
 .s27 .cnt{color:#FFD65C;font-size:15px}
+
+/* ㉙～㊶ 2026-12-01 */
+.sx{position:absolute;inset:0;font-size:16px;line-height:1.5}
+.sx button.m{font:700 15px var(--sans);background:#FFB81C;color:#1E1A14;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.sx .ov{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
+.s29 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.s29 .lg{position:absolute;inset:0;display:grid;place-items:center;color:#FFD65C}
+.s29 .cd{position:absolute;right:10px;bottom:10px;max-width:58%;background:#FFFBF2;color:#2B2416;border-radius:12px;padding:10px 14px;transform:translateY(130%);transition:.35s;z-index:3}
+.s29 .cd.on{transform:none}.s29 .cd b{display:block;font-size:17px}
+.s30 .sky{position:absolute;inset:0;background:linear-gradient(var(--sky),var(--fog))}
+.s30 .sun{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--sunc);box-shadow:0 0 24px var(--sunc);left:var(--sx);top:var(--sy)}
+.s30 .sea{position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--sea)}
+.s30 .town{position:absolute;left:12%;right:12%;bottom:30%;display:flex;align-items:flex-end;gap:10px;justify-content:center}
+.s30 .hs{background:var(--house);width:46px;position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:8px}
+.s30 .hs i{height:9px;background:rgba(255,214,92,var(--glow));box-shadow:0 0 calc(var(--glow)*10px) rgba(255,214,92,var(--glow))}
+.s30 .lamp{width:4px;height:44px;background:#555;position:relative}.s30 .lamp::before{content:"";position:absolute;top:-8px;left:-5px;width:14px;height:14px;border-radius:50%;background:rgba(255,230,150,var(--glow));box-shadow:0 0 calc(var(--glow)*22px) rgba(255,214,92,var(--glow))}
+.s30 .tod{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:8px;color:#FFD65C}
+.s31 .who{position:absolute;left:10px;right:10px;top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.s31 .who button{font:700 14px var(--sans);border:1.5px solid #FFD65C;background:transparent;color:#FFD65C;border-radius:999px;padding:3px 10px;cursor:pointer}
+.s31 .who button.on{background:#FFD65C;color:#1E1A14}
+.s31 .it{position:absolute;left:10px;right:10px;top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s31 .it div{background:#2E2618;border-radius:10px;padding:8px;font-size:15px;transition:.3s;text-align:center}
+.s31 .it .dim{opacity:.3;filter:saturate(.3)}.s31 .it .hit{outline:3px solid #FFB81C;transform:scale(1.04)}
+.s31 .res{position:absolute;left:10px;right:10px;bottom:8px;color:#FFD65C;font-size:15px}
+.s31 .q{position:absolute;right:8px;bottom:6px;width:30px;height:30px;border-radius:50%;padding:0}
+.s31 .intro{position:absolute;inset:0;background:rgba(20,17,12,.88);display:grid;place-items:center;z-index:5}
+.s31 .ic{background:#FFFBF2;color:#2B2416;border-radius:14px;padding:12px 16px;width:86%}
+.s31 .ic small{color:#B07A12;font-weight:700}.s31 .ic h4{margin:2px 0;font-size:18px}.s31 .ic p{margin:0 0 8px;font-size:15px}
+.s31 .ic .who2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.s32 svg{width:100%;height:100%;display:block}
+.s32 .st{cursor:pointer}.s32 .st text{fill:#FFFBF2;font:700 14px var(--sans)}
+.s32 .say{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);padding:2px 10px;border-radius:8px;color:#FFD65C;font-size:15px}
+.s33{padding:10px}
+.s33 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s33 .gp{background:#2E2618;border-radius:10px;padding:8px;position:relative;overflow:hidden;min-height:118px}
+.s33 .gp b{display:block;font-size:15px;color:#FFD65C}
+.s33 .gp label{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.s33 .gp input{width:18px;height:18px;accent-color:#FFB81C}
+.s33 .stamp{position:absolute;right:6px;bottom:6px;border:3px solid #F2711C;color:#F2711C;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-weight:900;transform:rotate(-12deg);animation:st33 .5s ease-out}
+@keyframes st33{0%{transform:scale(2.4) rotate(-12deg);opacity:0}60%{transform:scale(.92) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+.s33 .bar{margin-top:8px;display:flex;gap:8px;align-items:center;font-size:14px}
+.s33 .pg{flex:1;height:10px;background:#2E2618;border-radius:9px;overflow:hidden}.s33 .pg i{display:block;height:100%;background:#FFB81C;transition:.4s}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.confetti i{position:absolute;top:-12px;height:10px;border-radius:2px;animation:fall33 linear forwards}
+@keyframes fall33{to{transform:translateY(300px) rotate(720deg);opacity:.2}}
+.s34{display:grid;place-items:center;padding:14px}
+.s34 .dc{background:#FFFBF2;color:#2B2416;border-radius:14px;padding:14px 18px;width:92%}
+.s34 .dc small{color:#B07A12;font-weight:700}.s34 .dc h4{margin:4px 0;font-size:20px}
+.s34 .dc p{margin:0;color:#6B5F49;font-size:15px}
+.s35{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;align-content:center}
+.s35 button.vc{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
+.s35 button.vc img{width:100%;height:100%;object-fit:cover;display:block}
+.s35 button.vc span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:28px;border-radius:8px;background:#F2711C;color:#fff;display:grid;place-items:center;font-size:14px}
+.s35 iframe{width:100%;height:100%;border:0;display:block}
+.s35 .nt{grid-column:1/-1;font-size:14px;color:#FFD65C}
+.s36 .mp{position:absolute;inset:0}
+.s36 .ov{z-index:500}
+.s36 .ov button{font:700 14px var(--sans);border:1.5px solid #234C42;background:#fff;color:#234C42;border-radius:999px;padding:3px 10px;cursor:pointer}
+.s36 .ov button.on{background:#234C42;color:#fff}.s36 .ov em{font-style:normal;background:#EAFDB0;border-radius:99px;padding:0 6px;margin-left:3px;font-size:12px}
+.s36 .pn{position:absolute;right:8px;bottom:8px;z-index:500;background:#fff;color:#1f2d2a;border-radius:10px;padding:8px 12px;font-size:14px;max-width:60%;display:none}
+.s36 .pn.on{display:block}.s36 .pn b{font-size:16px}
+.s37{display:flex;gap:12px;padding:12px;align-items:center}
+.s37 canvas{width:150px;height:150px;border-radius:10px;background:#fff;flex:none}
+.s37 .f{display:grid;gap:6px;font-size:14px;flex:1}
+.s37 input{font:15px var(--sans);padding:4px 8px;border-radius:8px;border:0;width:100%}
+.s37 .cl{display:flex;gap:6px}.s37 .cl button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.s38 .pg{position:absolute;inset:0;overflow:auto;padding:12px 14px;font-size:15px;color:#d8ccb4}
+.s38 .pg p{margin:0 0 70px}
+.s38 .info{position:absolute;left:10px;top:8px;z-index:4;background:rgba(0,0,0,.65);padding:2px 10px;border-radius:8px;color:#FFD65C;font-size:14px}
+.s38 .mask{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:5}
+.s38 .mask.on{display:grid}
+.s38 .dl{background:#FFFBF2;color:#2B2416;border-radius:14px;padding:12px 16px;width:78%;text-align:center}
+.s38 .dl b{display:block;font-size:18px}.s38 .dl .later{background:none;color:#6B5F49;text-decoration:underline}
+.s39{padding:14px}
+.s39 .box{background:#FFFBF2;color:#2B2416;border-radius:12px;padding:10px 14px;height:100%;overflow:auto}
+.s39 h4{margin:0 0 4px;font-size:18px}.s39 p{margin:0 0 8px;font-size:14px;color:#6B5F49}
+.s39 .ln{display:grid;gap:6px}.s39 .ln a{display:block;border:1px solid #F1E4C6;border-radius:10px;padding:6px 12px;color:#2B2416;text-decoration:none;font-weight:700;font-size:15px}
+.s40{padding:10px 14px;overflow:auto}
+.s40 h5{margin:8px 0 2px;font-size:16px;color:#FFD65C}.s40 p{margin:0;font-size:14px;color:#d8ccb4}
+.s40 .mt{font-size:14px;color:#B9AC92;margin:10px 0 4px;border-top:1px dashed #6B5F49;padding-top:6px}
+.s40 details{background:#2E2618;border-radius:8px;margin:5px 0;padding:4px 10px}
+.s40 summary{list-style:none;cursor:pointer}.s40 summary::-webkit-details-marker{display:none}
+.s40 summary h5{display:inline;margin:0}.s40 summary::after{content:"＋";float:right;color:#FFD65C}.s40 details[open] summary::after{content:"－"}
+.s41 .nav{display:flex;gap:4px;padding:8px;background:#2E2618;font-size:14px;flex-wrap:wrap}
+.s41 .nav>li{list-style:none;position:relative;padding:2px 8px;background:#3a2d18;border-radius:6px}
+.s41 .nav ul{display:none}
+.s41 .ft{position:absolute;left:0;right:0;bottom:0;background:#FFFBF2;color:#2B2416;padding:8px 12px;font-size:13px;min-height:44%}
+.s41 .fmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}
+.s41 .fmap a{display:block;color:#6B5F49;text-decoration:none}.s41 .fmap .fch{color:#B07A12;font-weight:900}
+.s41 .row{position:absolute;right:8px;top:46px;display:flex;gap:6px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.s33 .stamp{animation:none}}
 </style>
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">28 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">41 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -331,6 +422,46 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 <div class="card"><div class="screen"><div class="s28" id="s28"></div></div>
 <div class="cap"><h2>㉘ 會動的小圖示（純 SVG＋CSS）</h2><p>拖滑桿調速度，點色塊換顏色；顏色跟文字走、速度一個變數。<a href="d28.html" style="color:#FFD65C">看全部 36 個 →</a></p></div></div>
+
+
+<div class="card"><div class="screen"><div class="sx s29" id="s29"><div class="lg" id="lg29">3D 小島載入中…</div><div class="ov"><button class="m" id="h29">回總覽</button><button class="m" id="zi29">＋</button><button class="m" id="zo29">－</button></div><div class="cd" id="cd29"></div></div></div>
+<div class="cap"><h2>㉙ 可以拖著轉的 3D 小島地圖</h2><p>拖曳旋轉、＋／－ 或雙指縮放；點一塊島，鏡頭飛過去、說明卡滑出來。島上的小人會自己走。</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s30" id="s30"><div class="sky"></div><div class="sun"></div><div class="town"><div class="hs" style="height:70px"><i></i><i></i><i></i><i></i></div><div class="lamp"></div><div class="hs" style="height:96px"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="lamp"></div><div class="hs" style="height:58px"><i></i><i></i></div></div><div class="sea"></div><div class="tod" id="t30"></div></div></div>
+<div class="cap"><h2>㉚ 晝夜循環</h2><p>天空、海、燈光跟著時間混色，天黑窗戶和路燈慢慢亮（示範加速成一天 30 秒）</p><div class="row"><button id="p30">暫停</button><button data-t=".45">白天</button><button data-t=".78">黃昏</button><button data-t=".02">夜晚</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="sx s31" id="s31"></div></div>
+<div class="cap"><h2>㉛「我是誰」幫你找重點＋三步導覽</h2><p>選一個身分，相關的亮、其他變淡。第一次來先看三步導覽，看過就不再跳；右下「？」重看。</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s32" id="s32"></div></div>
+<div class="cap"><h2>㉜ 插畫地圖＋小人走到那一站</h2><p>點地圖上的站，小人沿路線走過去；走越遠走越久，到最後一站會歡呼。雲一直在飄。</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s33" id="s33"></div></div>
+<div class="cap"><h2>㉝ 蓋章護照＋撒彩帶</h2><p>勾完一組就蓋章撒彩帶；進度記在這台裝置，重新整理還在</p><button id="c33">清除紀錄</button></div></div>
+
+<div class="card"><div class="screen"><div class="sx s34" id="s34"></div></div>
+<div class="cap"><h2>㉞ 每日一推</h2><p>依今天日期算出推哪一則：今天大家看到同一則，明天自動換</p><div class="row"><button id="n34">看明天推什麼</button><button id="r34">回到今天</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="sx s35" id="s35"></div></div>
+<div class="cap"><h2>㉟ 影片點了才載入</h2><p>先只放縮圖和播放鈕，按了才換成播放器並直接播放</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s36" id="s36"><div class="mp" id="mp36"></div><div class="ov" id="f36"></div><div class="pn" id="pn36"></div></div></div>
+<div class="cap"><h2>㊱ 真實地圖足跡</h2><p>區域色塊越深＝次數越多；上方依年度篩選（按鈕上是筆數），點區域看統計（示範資料）</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s37" id="s37"><canvas id="cv37" width="300" height="300"></canvas><div class="f"><label>網址<input id="u37" value="https://event.bymyway.com/curated/rs-demo/"></label><label>中間的字<input id="w37" value="掃我" maxlength="4"></label><div class="cl" id="cl37"></div><button class="m" id="d37">下載 QR 圖片</button></div></div></div>
+<div class="cap"><h2>㊲ 品牌色 QR code（中間可以寫字）</h2><p>改網址、改字、換顏色，QR code 當場重畫；用手機掃掃看</p></div></div>
+
+<div class="card"><div class="screen"><div class="sx s38" id="s38"><div class="info" id="i38"></div><div class="pg" id="pg38"><p>（這個小框假裝是一整頁）往下捲，讀過 55% 就會跳出邀請；或是什麼都不做，停留 12 秒也會跳。</p><p>第二段內容……</p><p>第三段內容……</p><p>第四段內容……</p><p>第五段內容……</p><p>最後一段。</p></div><div class="mask" id="m38"><div class="dl" role="dialog" aria-label="加入官方 LINE"><b>想第一手收到開課消息？</b>加入官方 LINE，新梯次一公布就通知你。<br><button class="m" id="ok38">加入官方 LINE</button><br><button class="later">稍後再說</button></div></div></div></div>
+<div class="cap"><h2>㊳ 看時機才跳的邀請視窗</h2><p>停留 12 秒或讀過一半才跳，24 小時只跳一次</p><button id="r38">清除 24 小時紀錄、再試一次</button></div></div>
+
+<div class="card"><div class="screen"><div class="sx s39" id="s39"><div class="box" id="b39"></div></div></div>
+<div class="cap"><h2>㊴ 找不到頁面自動變導覽頁</h2><p>舊網址打開是「找不到此頁」，程式偵測到就換成導覽頁，並告訴搜尋引擎別收錄</p><div class="row"><button id="g39">套用</button><button id="x39">還原</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="sx s40" id="s40"></div></div>
+<div class="cap"><h2>㊵ 長說明自動收合</h2><p>標題有「重點」「先看」「報名」的段落照常顯示，其他收進「更多說明」</p><div class="row"><button id="g40">自動收合</button><button id="x40">還原</button></div></div></div>
+
+<div class="card"><div class="screen"><div class="sx s41" id="s41"><ul class="nav" id="nav41"><li><a href="#">關於我們</a><ul><li><a href="#">協會簡介</a></li><li><a href="#">理監事</a></li></ul></li><li><a href="#">課程</a><ul><li><a href="#">報名中</a></li><li><a href="#">課程回顧</a></li></ul></li><li><a href="#">活動</a><ul><li><a href="#">行事曆</a></li></ul></li></ul><div class="row"><button class="m" id="a41">選單加一項</button></div><div class="ft" id="ft41">（頁尾還沒產生）</div></div></div>
+<div class="cap"><h2>㊶ 頁尾網站地圖自動長出</h2><p>頁尾直接讀上方選單長出來；按「選單加一項」，頁尾自動跟上</p></div></div>
 
 </div></div></div>
 <script src="ul-icons.js"></script>
@@ -497,6 +628,156 @@ $('#b14').onclick=()=>{const ims=document.querySelectorAll('#s14 .im');ims.forEa
 setTimeout(()=>$('#b14').click(),300);
 /* ⑧～⑭ 全螢幕示範入口 */
 document.querySelectorAll('.card').forEach(c=>{const m=c.querySelector('.cap h2').textContent.match(/^([⑧⑨⑩⑪⑫⑬⑭])/);if(!m)return;const n=8+'⑧⑨⑩⑪⑫⑬⑭'.indexOf(m[1]);const a=document.createElement('a');a.href='d'+n+'.html';a.target='_blank';a.textContent='🔍 全螢幕看完整示範';a.style.cssText='display:inline-block;background:#FFB81C;color:#1E1A14;font-weight:700;padding:8px 16px;border-radius:10px;text-decoration:none;justify-self:start';c.querySelector('.cap').appendChild(a)});
+</script>
+<script>
+/* ===== ㉙～㊶（拆自 grant-direction.com.tw，2026-12-01，內容全部換成大樹自己的） ===== */
+(function(){
+const Q=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function el(t,c,p,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
+function whenSeen(node,fn){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn()}},{rootMargin:'300px 0px'});io.observe(node)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ㉙ 3D 小島 */
+whenSeen(Q('#s29'),async()=>{const box=Q('#s29');let T;try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){Q('#lg29').textContent='3D 套件載不到（網路被擋），內容不受影響';return}
+Q('#lg29').remove();const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));box.prepend(R.domElement);
+const sc=new T.Scene();sc.background=new T.Color('#CFE7EA');sc.fog=new T.Fog('#CFE7EA',40,90);const cam=new T.PerspectiveCamera(40,1,.1,200);
+sc.add(new T.HemisphereLight('#ffffff','#7a8a6a',1.1));const sun=new T.DirectionalLight('#fff3d6',1.2);sun.position.set(-12,20,10);sc.add(sun);
+const sea=new T.Mesh(new T.CircleGeometry(60,48),new T.MeshLambertMaterial({color:'#86BFC6'}));sea.rotation.x=-Math.PI/2;sc.add(sea);
+const ISL=[['第 1 島','開場破冰','#EE8B4F',-7,-3],['第 2 島','找到你的定位','#4FA897',0,-6],['第 3 島','說一個好故事','#E0B04A',7,-2],['第 4 島','現場演練','#7C8FD6',-4,5],['第 5 島','結業與分享','#C46A8E',5,5]];
+const pick=[],M=(g,c)=>new T.Mesh(g,new T.MeshLambertMaterial({color:c}));
+ISL.forEach((d,i)=>{const g=new T.Group();g.position.set(d[3],0,d[4]);const base=M(new T.CylinderGeometry(2.6,3,1,7),d[2]);base.position.y=.5;base.userData.n=i;pick.push(base);g.add(base);
+const top=M(new T.CylinderGeometry(2.5,2.6,.2,7),'#E9F2D8');top.position.y=1.1;top.userData.n=i;pick.push(top);g.add(top);
+const hs=M(new T.BoxGeometry(1.1,.9,1.1),'#FFFBF2');hs.position.set(-.5,1.65,0);g.add(hs);const rf=M(new T.ConeGeometry(.95,.7,4),d[2]);rf.position.set(-.5,2.45,0);rf.rotation.y=Math.PI/4;g.add(rf);
+const tr=M(new T.CylinderGeometry(.08,.1,.6),'#7a5a3a');tr.position.set(1.1,1.5,.6);g.add(tr);const lf=M(new T.SphereGeometry(.45,8,6),'#4C9A5A');lf.position.set(1.1,2,.6);g.add(lf);sc.add(g)});
+const ppl=[];ISL.forEach((d,i)=>{const p=new T.Group(),body=M(new T.BoxGeometry(.22,.32,.14),'#234C42');body.position.y=.42;p.add(body);const hd=M(new T.SphereGeometry(.11,8,6),'#F2C9A0');hd.position.y=.7;p.add(hd);
+const lL=M(new T.BoxGeometry(.08,.26,.08),'#333');lL.position.set(-.06,.13,0);const lR=lL.clone();lR.position.x=.06;p.add(lL,lR);p.userData={c:[d[3],d[4]],r:1.6,a:i,lL,lR};p.position.y=1.2;sc.add(p);ppl.push(p)});
+let rig={tx:0,tz:0,r:30,th:.2,ph:.95},goal=null;const HOME={tx:0,tz:0,r:30,th:.2,ph:.95};
+function fly(to,d){goal={from:{...rig},to,t0:performance.now(),d}}
+function apply(){cam.position.set(rig.tx+rig.r*Math.sin(rig.ph)*Math.sin(rig.th),rig.r*Math.cos(rig.ph),rig.tz+rig.r*Math.sin(rig.ph)*Math.cos(rig.th));cam.lookAt(rig.tx,0,rig.tz)}
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+const cd=Q('#cd29');function sel(i){const d=ISL[i];fly({tx:d[3],tz:d[4],r:11,th:rig.th,ph:.85},1000);cd.innerHTML='';el('small',null,cd,d[0]);el('b',null,cd,d[1]);el('span',null,cd,'這一島的說明卡：內容、對你的好處、報名連結都放這裡。');cd.classList.add('on')}
+Q('#h29').onclick=()=>{cd.classList.remove('on');fly(HOME,1100)};Q('#zi29').onclick=()=>fly({...rig,r:Math.max(8,rig.r*.75)},400);Q('#zo29').onclick=()=>fly({...rig,r:Math.min(44,rig.r/.75)},400);
+const c=R.domElement,P={};let moved=0,pinch=0;const ray=new T.Raycaster(),v2=new T.Vector2();
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);P[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;goal=null});
+c.addEventListener('pointermove',e=>{const p=P[e.pointerId];if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);const ids=Object.keys(P);
+if(ids.length===2){const a=P[ids[0]],b=P[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)rig.r=Math.min(44,Math.max(8,rig.r*pinch/d));pinch=d}else{rig.th-=dx*.006;rig.ph=Math.min(1.35,Math.max(.35,rig.ph-dy*.005))}});
+function up(e){delete P[e.pointerId];pinch=0;if(e.type==='pointerup'&&moved<6){const r=c.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(pick,false)[0];if(h)sel(h.object.userData.n)}}
+c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(box);const clk=new T.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(.05,clk.getDelta()),now=performance.now(),t=now/1000;
+if(goal){const f=Math.min(1,(now-goal.t0)/goal.d),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;for(const k in goal.to)rig[k]=goal.from[k]+(goal.to[k]-goal.from[k])*e;if(f>=1)goal=null}
+if(!RM){ppl.forEach(p=>{const u=p.userData;u.a+=dt*.5;p.position.x=u.c[0]+Math.cos(u.a)*u.r;p.position.z=u.c[1]+Math.sin(u.a)*u.r;p.rotation.y=-u.a;const s=Math.sin(t*9+u.a)*.55;u.lL.rotation.x=s;u.lR.rotation.x=-s})}
+apply();R.render(sc,cam)})()});
+
+/* ㉚ 晝夜循環（CSS 變數版） */
+(()=>{const b=Q('#s30'),K=[{t:0,sky:'#24304A',fog:'#3a4766',sea:'#2F546E',house:'#3b3a4a',sun:'#c9d4ff',g:1},{t:.2,sky:'#F4C6B4',fog:'#F7E0C8',sea:'#86BFC6',house:'#d9c7b3',sun:'#FFD3A1',g:.35},{t:.35,sky:'#8FC9E8',fog:'#DDF0F5',sea:'#5FB0C2',house:'#f2eadb',sun:'#FFF3C4',g:0},{t:.6,sky:'#9CCBE0',fog:'#E9F1E6',sea:'#62AFBD',house:'#efe4cf',sun:'#FFE7A3',g:0},{t:.78,sky:'#E58A5C',fog:'#F6C08E',sea:'#9A7A86',house:'#9c7e70',sun:'#FF9B5A',g:.6},{t:1,sky:'#24304A',fog:'#3a4766',sea:'#2F546E',house:'#3b3a4a',sun:'#c9d4ff',g:1}];
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,f)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')+')'};
+let tod=.3,paused=RM,last=performance.now();
+function apply(t){let i=0;while(i<K.length-2&&t>K[i+1].t)i++;const A=K[i],B=K[i+1],f=(t-A.t)/Math.max(1e-4,B.t-A.t);['sky','fog','sea','house'].forEach(k=>b.style.setProperty('--'+k,mix(A[k],B[k],f)));b.style.setProperty('--sunc',mix(A.sun,B.sun,f));
+const g=A.g+(B.g-A.g)*f;b.style.setProperty('--glow',g.toFixed(2));const ang=(t-.25)*Math.PI*2;b.style.setProperty('--sx',(50-Math.cos(ang)*40)+'%');b.style.setProperty('--sy',(62-Math.sin(ang)*52)+'%');
+Q('#t30').textContent=(t<.15||t>.9)?'夜晚':t<.27?'清晨':t<.7?'白天':'黃昏'}
+(function f(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(!paused)tod=(tod+dt/30)%1;apply(tod);requestAnimationFrame(f)})(last);
+Q('#p30').onclick=e=>{paused=!paused;e.target.textContent=paused?'繼續':'暫停'};document.querySelectorAll('#s30').length&&b.closest('.card').querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{tod=+x.dataset.t})})();
+
+/* ㉛ 我是誰＋三步導覽 */
+(()=>{const b=Q('#s31'),IT=['自我介紹','說故事','簡報設計','上台練習','帶領團隊','成交提案'],WHOS=[['我是新手',[0,1,3]],['我是主管',[4,2,1]],['我是老闆',[5,4,1]],['我要上台',[3,2,0]]];
+const w=el('div','who',b),it=el('div','it',b),res=el('div','res',b,'先選一個最像你的身分'),qb=el('button','m q',b,'？');let K=-1;
+const items=IT.map(t=>el('div',null,it,t));const btns=WHOS.map((x,k)=>{const bt=el('button',null,w,x[0]);bt.onclick=()=>pick(K===k?-1:k);return bt});
+function pick(k){K=k;const set=k>=0?WHOS[k][1]:null;items.forEach((e,i)=>{e.classList.toggle('dim',!!set&&!set.includes(i));e.classList.toggle('hit',!!set&&set.includes(i))});btns.forEach((x,i)=>x.classList.toggle('on',i===k));res.textContent=set?'可能跟你有關的 '+set.length+' 項：'+set.map(i=>IT[i]).join('、'):'先選一個最像你的身分'}
+const SS=[['01','這一頁有 6 個課程單元','每一格是一個單元，點進去就是細節。'],['02','先找跟你有關的','選一個最像你的身分，跟你有關的會亮起來。'],['03','隨時可以重看','右下角的「？」可以再看一次這段說明。']];
+function intro(s){let o=b.querySelector('.intro');if(!o)o=el('div','intro',b);o.innerHTML='';const c=el('div','ic',o);el('small',null,c,SS[s][0]+' / 03');el('h4',null,c,SS[s][1]);el('p',null,c,SS[s][2]);
+if(s===1){const ww=el('div','who2',c);WHOS.forEach((x,k)=>{const bt=el('button','m',ww,x[0]);bt.onclick=()=>{pick(k);intro(2)}})}
+const nx=el('button','m',c,s<2?'下一步':'開始看');nx.onclick=()=>{if(s<2)intro(s+1);else{o.remove();store('rsIntro31','1')}}}
+qb.onclick=()=>intro(0);whenSeen(b,()=>{if(!store('rsIntro31'))intro(0)})})();
+
+/* ㉜ 插畫地圖＋小人走路 */
+(()=>{const b=Q('#s32'),NS='http://www.w3.org/2000/svg',sv=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const svg=sv('svg',{viewBox:'0 0 600 280','aria-label':'課程路線地圖'},b);sv('rect',{width:600,height:280,fill:'#9CCBE0'},svg);
+sv('path',{d:'M40 220 C 60 120 160 60 300 70 C 450 60 560 110 565 190 C 570 250 420 262 300 255 C 160 262 30 270 40 220 Z',fill:'#E9DDB0',stroke:'#C9B47A','stroke-width':3},svg);
+[[120,170,'#7FB069'],[470,130,'#7FB069'],[300,115,'#A3C77E']].forEach(x=>sv('ellipse',{cx:x[0],cy:x[1],rx:58,ry:26,fill:x[2],opacity:.6},svg));
+const PTS=[[90,215],[190,150],[300,190],[400,130],[510,180]],NM=['起點','定位','故事','演練','結業'];
+sv('path',{d:'M'+PTS.map(p=>p.join(' ')).join(' L '),fill:'none',stroke:'#8A5A2B','stroke-width':4,'stroke-dasharray':'8 7','stroke-linecap':'round'},svg);
+function cloud(y,dur,dl){const g=sv('g',{},svg);sv('ellipse',{cx:0,cy:y,rx:34,ry:12,fill:'#fff',opacity:.85},g);sv('ellipse',{cx:18,cy:y-8,rx:20,ry:12,fill:'#fff',opacity:.85},g);if(!RM)sv('animateTransform',{attributeName:'transform',type:'translate',from:'-60 0',to:'660 0',dur:dur+'s',begin:'-'+dl+'s',repeatCount:'indefinite'},g);else g.setAttribute('transform','translate(140 0)')}
+cloud(40,40,8);cloud(70,55,30);
+PTS.forEach((p,i)=>{const g=sv('g',{class:'st',tabindex:0,role:'button','aria-label':'第'+(i+1)+'站 '+NM[i]},svg);sv('circle',{cx:p[0],cy:p[1],r:16,fill:'#F2711C',stroke:'#fff','stroke-width':3},g);const tx=sv('text',{x:p[0],y:p[1]+5,'text-anchor':'middle'},g);tx.textContent=i+1;const lb=sv('text',{x:p[0],y:p[1]+36,'text-anchor':'middle',style:'fill:#4a3a20;font-size:14px'},g);lb.textContent=NM[i];g.onclick=()=>go(i);g.onkeydown=e=>{if(e.key==='Enter')go(i)}});
+const hero=sv('g',{},svg),hb=sv('g',{},hero);sv('circle',{cx:0,cy:-30,r:7,fill:'#F2C9A0'},hb);sv('rect',{x:-6,y:-23,width:12,height:15,rx:3,fill:'#234C42'},hb);const lA=sv('line',{x1:-3,y1:-8,x2:-5,y2:2,stroke:'#333','stroke-width':3,'stroke-linecap':'round'},hb),lB=sv('line',{x1:3,y1:-8,x2:5,y2:2,stroke:'#333','stroke-width':3,'stroke-linecap':'round'},hb);
+const say=el('div','say',b,'點一站，小人會走過去');let F=0,raf=0,fr=0;
+function set(f,pose,dir){const i=Math.min(PTS.length-2,Math.floor(f)),k=f-i,x=PTS[i][0]+(PTS[i+1][0]-PTS[i][0])*k,y=PTS[i][1]+(PTS[i+1][1]-PTS[i][1])*k;hero.setAttribute('transform','translate('+x+' '+(y-14)+') scale('+(dir<0?-1:1)+' 1)');
+const a=pose==='walk1'?[-6,6]:pose==='walk2'?[6,-6]:[-2,2];lA.setAttribute('x2',a[0]-3);lB.setAttribute('x2',a[1]+3)}
+function go(to){cancelAnimationFrame(raf);const from=F,dir=to>=from?1:-1;if(RM||Math.abs(to-from)<.02){F=to;set(to,'stand',dir);arrive(to);return}
+const dur=Math.min(6500,900+Math.abs(to-from)*750),t0=performance.now();let last=0;say.textContent='走向第 '+(to+1)+' 站「'+NM[to]+'」…（網址會記成 #g'+(to+1)+'）';
+(function st(now){const k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:-1+(4-2*k)*k;if(now-last>210){last=now;fr=1-fr}F=from+(to-from)*e;set(F,'walk'+(fr+1),dir);if(k<1)raf=requestAnimationFrame(st);else{F=to;set(to,'stand',dir);arrive(to)}})(t0)}
+function arrive(n){if(n===PTS.length-1){say.textContent='🎉 You made it！全部走完了';if(!RM){let j=0;const h=()=>{hb.setAttribute('transform',j%2?'':'translate(0 -14)');if(++j<4)setTimeout(h,200)};h()}}else say.textContent='到了第 '+(n+1)+' 站「'+NM[n]+'」'}
+set(0,'stand',1)})();
+
+/* ㉝ 蓋章護照＋彩帶 */
+(()=>{const b=Q('#s33'),G=[['第 1 週',['自我介紹','說故事']],['第 2 週',['簡報','演練']],['第 3 週',['帶團隊','提案']]];let done={};try{done=JSON.parse(store('rsDone33')||'{}')}catch(e){}
+function confetti(host){if(RM)return;const c=el('div','confetti',host),cols=['#FFB81C','#F2711C','#7FB069','#7C8FD6','#ff6b6b','#fff'];for(let i=0;i<28;i++){const p=el('i',null,c);p.style.left=Math.random()*100+'%';p.style.background=cols[i%6];p.style.animationDelay=Math.random()*.5+'s';p.style.animationDuration=1.3+Math.random()*.9+'s';p.style.width=6+Math.random()*8+'px'}setTimeout(()=>c.remove(),3000)}
+function render(boom){b.innerHTML='';const g=el('div','g',b);let n=0,tot=0;G.forEach((gr,gi)=>{const box=el('div','gp',g);el('b',null,box,gr[0]);let all=true;gr[1].forEach((t,ti)=>{const k=gi+'-'+ti;tot++;if(done[k])n++;else all=false;const lb=el('label',null,box);const cb=el('input',null,lb);cb.type='checkbox';cb.checked=!!done[k];lb.append(t);cb.onchange=()=>{if(cb.checked)done[k]=1;else delete done[k];store('rsDone33',JSON.stringify(done));render(gi)}});if(all){el('div','stamp',box,'學會');if(boom===gi)confetti(b)}});
+const bar=el('div','bar',b);el('span',null,bar,'我的護照');const pg=el('div','pg',bar);el('i',null,pg).style.width=(n/tot*100)+'%';el('span',null,bar,n+'／'+tot+'（記在這台裝置）')}
+render();Q('#c33').onclick=()=>{done={};store('rsDone33',null);render()}})();
+
+/* ㉞ 每日一推 */
+(()=>{const b=Q('#s34'),L=[['一分鐘自我介紹','先講你幫誰解決什麼問題，再講你是誰。'],['故事三段式','困境、轉折、改變，三句話就是一個故事。'],['開場第一句','用一個問題開場，讓台下先在心裡回答。'],['簡報一頁一重點','一頁只講一件事，字越少越有力。'],['停頓的力量','重點說完停兩秒，比大聲更有用。'],['眼神分區','把台下分成左中右，每區停一句。'],['結尾要有行動','最後一句告訴大家下一步做什麼。'],['數字要有比較','「省 3 小時」比「很省時」更好記。'],['問句收尾','用問句收尾，讓對話繼續下去。'],['先講結論','忙碌的人只聽第一句，結論放最前面。'],['一個例子','講道理不如講一個真實的例子。'],['感謝要具體','說出對方做了哪件事，謝謝才有溫度。']];let off=0;
+function show(){const d=new Date(Date.now()+off*864e5),idx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%L.length;b.innerHTML='';const c=el('div','dc',b);el('small',null,c,'TODAY · 每日一課 · '+(d.getMonth()+1)+'/'+d.getDate()+'（第 '+(idx+1)+' 則／共 '+L.length+' 則）');el('h4',null,c,L[idx][0]);el('p',null,c,L[idx][1])}
+show();Q('#n34').onclick=()=>{off++;show()};Q('#r34').onclick=()=>{off=0;show()}})();
+
+/* ㉟ 影片點了才載入 */
+(()=>{const b=Q('#s35'),V=[['aqz-KE-bpKQ','示範影片一'],['jNQXAC9IVRw','示範影片二'],['M7lc1UVf-VE','示範影片三']];
+V.forEach(v=>{const bt=el('button','vc',b);bt.dataset.yt=v[0];bt.setAttribute('aria-label','播放 '+v[1]);const im=el('img',null,bt);im.loading='lazy';im.alt='';im.src='https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg';im.onerror=()=>{im.onerror=null;im.src='https://i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg'};el('span',null,bt,'▶');
+bt.onclick=()=>{if(bt.classList.contains('on'))return;bt.classList.add('on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&playsinline=1';f.title=v[1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;bt.replaceChildren(f)}});
+el('div','nt',b,'現在這頁 0 個播放器；按哪支才載哪支。')})();
+
+/* ㊱ 真實地圖足跡（Leaflet，示範資料） */
+whenSeen(Q('#s36'),()=>{const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+s.onerror=()=>{Q('#mp36').textContent='地圖套件載不到（網路被擋），內容不受影響'};s.onload=()=>{
+const A={'中西區':[[22.985,120.19],[23.0,120.19],[23.0,120.21],[22.985,120.21]],'東區':[[22.97,120.21],[22.995,120.21],[22.995,120.24],[22.97,120.24]],'北區':[[23.0,120.19],[23.02,120.19],[23.02,120.22],[23.0,120.22]],'南區':[[22.95,120.18],[22.975,120.18],[22.975,120.21],[22.95,120.21]]};
+const R=[];const seed=[[2024,'中西區',4],[2024,'東區',2],[2025,'東區',5],[2025,'北區',3],[2025,'南區',1],[2026,'中西區',3],[2026,'北區',2],[2026,'東區',3],[2026,'南區',4]];let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+seed.forEach(([y,a,n])=>{const c=A[a];for(let i=0;i<n;i++)R.push({y,a,lat:c[0][0]+(c[1][0]-c[0][0])*(.15+rnd()*.7),lng:c[0][1]+(c[2][1]-c[0][1])*(.15+rnd()*.7),t:y+' 年第 '+(i+1)+' 次走訪'})});
+const map=L.map('mp36',{zoomControl:false,attributionControl:true,scrollWheelZoom:false}).setView([22.99,120.21],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+const gA=L.layerGroup().addTo(map),gP=L.layerGroup().addTo(map);let ERA=0;const f=Q('#f36'),pn=Q('#pn36'),Y=[0,2024,2025,2026],btn={};
+Y.forEach(y=>{const bt=el('button',null,f,y?y+' 年':'全部');el('em',null,bt,String(y?R.filter(r=>r.y===y).length:R.length));bt.onclick=()=>{ERA=y;pn.classList.remove('on');draw()};btn[y]=bt});
+function draw(){gA.clearLayers();gP.clearLayers();Y.forEach(y=>btn[y].classList.toggle('on',y===ERA));const rs=R.filter(r=>!ERA||r.y===ERA),cnt={};rs.forEach(r=>cnt[r.a]=(cnt[r.a]||0)+1);const mx=Math.max(1,...Object.values(cnt));
+for(const a in A)L.polygon(A[a],{color:'#234C42',weight:1.5,fillColor:'#4FA897',fillOpacity:.12+.5*((cnt[a]||0)/mx)}).on('click',()=>{pn.innerHTML='';el('b',null,pn,a);el('div',null,pn,(cnt[a]||0)+' 次走訪'+(ERA?'（'+ERA+' 年）':''));pn.classList.add('on');map.fitBounds(L.polygon(A[a]).getBounds(),{padding:[20,20]})}).addTo(gA);
+rs.forEach(r=>L.circleMarker([r.lat,r.lng],{radius:6,color:'#fff',weight:2,fillColor:'#F2711C',fillOpacity:1}).bindPopup(r.a+'・'+r.t).addTo(gP))}
+draw();setTimeout(()=>map.invalidateSize(),200)};document.head.appendChild(s)});
+
+/* ㊲ 品牌色 QR code */
+whenSeen(Q('#s37'),()=>{const CB=[];let ld=false;function qlib(cb){if(window.qrcode)return cb();CB.push(cb);if(ld)return;ld=true;const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=()=>CB.splice(0).forEach(f=>f());s.onerror=()=>{Q('#d37').textContent='QR 套件載不到'};document.head.appendChild(s)}
+const cols=['#234C42','#1E1A14','#B0450F','#3a4fa0'];let col=cols[0];const cl=Q('#cl37');cols.forEach(c=>{const b=el('button',null,cl);b.style.background=c;b.setAttribute('aria-label','換顏色');b.onclick=()=>{col=c;draw()}});
+const cv=Q('#cv37');function draw(){qlib(()=>{const q=qrcode(0,'H');q.addData(Q('#u37').value||' ');q.make();const n=q.getModuleCount(),m=3,s=Math.floor(300/(n+m*2)),W=(n+m*2)*s;cv.width=cv.height=W;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle=col;
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+m)*s,(r+m)*s,s,s);const t=Q('#w37').value.trim();if(t){const bw=Math.round(W*.36),bh=Math.round(W*.2);x.fillStyle='#fff';x.fillRect((W-bw)/2,(W-bh)/2,bw,bh);x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.font='900 '+Math.round(bh*.5)+'px "Noto Sans TC",sans-serif';x.fillText(t,W/2,W/2+1)}})}
+Q('#u37').oninput=draw;Q('#w37').oninput=draw;Q('#d37').onclick=()=>{const a=document.createElement('a');a.download='qr.png';a.href=cv.toDataURL('image/png');a.click()};draw()});
+
+/* ㊳ 看時機才跳的邀請視窗 */
+(()=>{const KEY='rsPop38',m=Q('#m38'),info=Q('#i38'),pg=Q('#pg38');let shown=false,tm=0,left=12,iv=0;
+function close(){m.classList.remove('on')}function show(why){if(shown)return;shown=true;clearInterval(iv);store(KEY,String(Date.now()));info.textContent='跳出原因：'+why+'（24 小時內不會再跳）';m.classList.add('on');Q('#ok38').focus()}
+m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('later'))close()});Q('#ok38').onclick=close;m.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function arm(){shown=false;clearInterval(iv);const last=+store(KEY)||0;if(Date.now()-last<864e5){info.textContent='24 小時內已經跳過，這次不會再跳';shown=true;return}left=12;info.textContent='停留倒數 12 秒｜已讀 0%';
+iv=setInterval(()=>{left--;const r=Math.round((pg.scrollTop+pg.clientHeight)/pg.scrollHeight*100);info.textContent='停留倒數 '+left+' 秒｜已讀 '+r+'%';if(left<=0)show('停留 12 秒')},1000)}
+pg.addEventListener('scroll',()=>{if((pg.scrollTop+pg.clientHeight)/pg.scrollHeight>.55)show('讀過 55%')},{passive:true});
+whenSeen(Q('#s38'),arm);Q('#r38').onclick=()=>{store(KEY,null);close();pg.scrollTop=0;arm()}})();
+
+/* ㊴ 找不到頁面變導覽頁 */
+(()=>{const b=Q('#b39');function orig(){b.innerHTML='<h4>404</h4><p>此頁面不存在或已被移除。</p>'}
+function fix(){const h=b.querySelector('h4'),p=b.querySelector('p');const nf=(p&&/不存在|找不到|not found/i.test(p.textContent)&&b.children.length<5)||(h&&/404/.test(h.textContent));if(!nf)return;
+const L=[['回首頁'],['最新課程與場次'],['講師介紹'],['常見問題'],['聯絡我們']];b.innerHTML='';el('h4',null,b,'這一頁已經更新或移除');el('p',null,b,'你要找的內容可能整合到新頁面了，可以從這裡開始（已加 noindex，搜尋引擎不收這頁）：');const ln=el('div','ln',b);L.forEach(x=>{const a=el('a',null,ln,x[0]+' →');a.href='#'})}
+orig();Q('#g39').onclick=fix;Q('#x39').onclick=orig})();
+
+/* ㊵ 長說明自動收合 */
+(()=>{const b=Q('#s40'),SRC=[['課程重點','三堂課學會開場、故事、成交提案。'],['適合誰','想上台不怯場的業務、主管、講師。'],['先看：上課地點','台南市中西區（報名後寄送詳細地址）。'],['退費規定','開課前 7 天可全額退費，之後依比例退費。'],['發票說明','可開二聯或三聯，報名時填寫統編。'],['報名方式','填寫下方表單，3 天內確認。'],['注意事項','請自備筆電，現場有插座。']],KEEP=/重點|先看|報名/;
+function orig(){b.innerHTML='';SRC.forEach(s=>{el('h5',null,b,s[0]);el('p',null,b,s[1])})}
+function fold(){const secs=[];let cur=null;[...b.children].forEach(k=>{if(k.tagName==='H5'){cur={h:k,els:[]};secs.push(cur)}else if(cur)cur.els.push(k)});const hid=secs.filter(s=>!KEEP.test(s.h.textContent));if(!hid.length)return;
+el('div','mt',b,'更多說明（'+hid.length+' 段，點開才看）');hid.forEach(s=>{const d=el('details',null,b),sm=el('summary',null,d);sm.appendChild(s.h);const bd=el('div',null,d);s.els.forEach(e=>bd.appendChild(e))})}
+orig();Q('#g40').onclick=()=>{orig();fold()};Q('#x40').onclick=orig})();
+
+/* ㊶ 頁尾網站地圖從選單長出 */
+(()=>{const nav=Q('#nav41'),ft=Q('#ft41');let n=0;
+function build(){const cols=[...nav.children].map(li=>{const a=li.querySelector(':scope>a');const c=document.createElement('div');const h=el('a','fch',c,a.textContent.trim());h.href=a.getAttribute('href');li.querySelectorAll('ul a').forEach(s=>{const x=el('a',null,c,s.textContent.trim());x.href=s.getAttribute('href')});return c});
+ft.innerHTML='';const m=el('nav','fmap',ft);m.setAttribute('aria-label','網站地圖');cols.forEach(c=>m.appendChild(c));const q=el('div',null,m);el('a','fch',q,'快速連結');['報名','聯絡我們'].forEach(t=>el('a',null,q,t))}
+build();new MutationObserver(build).observe(nav,{childList:true,subtree:true});
+Q('#a41').onclick=()=>{n++;const li=el('li',null,nav);el('a',null,li,'新項目 '+n).href='#';const ul=el('ul',null,li);el('a',null,el('li',null,ul),'子項目').href='#'}})();
+})();
 </script>
 </body>
 </html>
