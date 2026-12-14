@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 41 招示範</title>
+<title>反向技能書 51 招示範</title>
 <link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
@@ -323,11 +323,55 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s41 .fmap a{display:block;color:#6B5F49;text-decoration:none}.s41 .fmap .fch{color:#B07A12;font-weight:900}
 .s41 .row{position:absolute;right:8px;top:46px;display:flex;gap:6px}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}.s33 .stamp{animation:none}}
+/* 新招示範（㊽～51） */
+
+
+
+
+.sxc canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.globe-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 34px "Noto Serif TC",serif;letter-spacing:.2em;text-indent:.2em;color:#FFF1C9;text-shadow:0 0 18px rgba(255,184,28,.9),0 0 4px #14110c;pointer-events:none}
+.pulse-page{position:absolute;inset:0;overflow-y:auto;padding:18px 22px 90px;font-size:20px;color:#D9CFB6;overscroll-behavior:contain}
+.pulse-btn{position:absolute;color:#14110c;background:#FFB81C;border:0;right:18px;bottom:18px;width:64px;height:64px;justify-self:auto;border-radius:50%!important;padding:0!important;font-size:30px!important;animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,184,28,.75)}70%{box-shadow:0 0 0 22px rgba(255,184,28,0)}100%{box-shadow:0 0 0 0 rgba(255,184,28,0)}}
+.pulse-tip{position:absolute;right:94px;bottom:30px;background:#fff;color:#2B2416;font:700 20px "Noto Sans TC",sans-serif;padding:6px 14px;border-radius:12px;opacity:0;transform:translateX(10px);transition:.35s;pointer-events:none}
+.pulse-tip.on{opacity:1;transform:none}
+.sk-list{position:absolute;inset:0;padding:22px;display:grid;gap:16px;align-content:start}
+.sk-row{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
+.sk-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:900 28px "Noto Sans TC",sans-serif;color:#14110c}
+.sk-row b{display:block;font-size:22px;line-height:1.4}
+.sk-row span{display:block;font-size:20px;color:#D9CFB6;line-height:1.5}
+.sk-bar{height:20px;border-radius:8px;margin:8px 0}
+.sk-av.sk,.sk-bar{background:linear-gradient(100deg,#322a1b 30%,#6b5a35 50%,#322a1b 70%) 0 0/220% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-100% 0}}
+.cn{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border:2px solid currentColor;border-radius:50%;font:700 .72em "Noto Sans TC",sans-serif;vertical-align:middle;margin-right:2px}
+@media (prefers-reduced-motion:reduce){.pulse-btn,.sk-av.sk,.sk-bar{animation:none}}
+
+.sxc{position:absolute;inset:0}
+.s43 .pill,.s44 .pill{position:absolute;left:12px;bottom:10px;font-size:14px;color:#D8CBB0}
+.s44 h4{margin:0;position:absolute;left:18px;right:18px;top:40px;font:900 26px/1.5 "Noto Serif TC",serif;color:#FFF1C9}
+.s44 .cur{display:inline-block;width:3px;height:1.1em;background:#FFB81C;vertical-align:-.15em;margin-left:3px;animation:blk 1s steps(2) infinite}
+@keyframes blk{50%{opacity:0}}
+.s45 .zone{position:absolute;inset:14px;border:2px dashed #6b5a3a;border-radius:14px;display:grid;place-items:center;font-size:18px;color:#D8CBB0;cursor:none}
+.s45 .ring{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #FFB81C;border-radius:50%;pointer-events:none;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s,background .2s}
+.s45 .ring.on{opacity:1}.s45 .ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,184,28,.2)}
+.s45 .vid{padding:14px 22px;border-radius:10px;background:#3a2d18;color:#FFD65C;font-weight:700}
+@media (hover:none){.s45 .zone{cursor:auto}}
+.s46 .hd{position:absolute;left:0;right:0;top:0;height:44px;background:#2E2618;display:flex;gap:8px;align-items:center;padding:0 10px;z-index:2}
+.s46 .hd a{color:#FFD65C;font-size:15px;text-decoration:none;border:1px solid #6b5a3a;border-radius:8px;padding:2px 10px}
+.s46 .pg{position:absolute;inset:0;overflow:auto;padding:0 14px}
+.s46 .pg section{min-height:150px;padding-top:56px;font-size:16px;color:#D8CBB0}.s46 .pg h5{margin:0 0 4px;font-size:18px;color:#FFD65C}
+.s47 .bar{position:absolute;left:18px;right:18px;top:60px;height:22px;border-radius:11px;background:#2a2113;overflow:hidden}
+.s47 .bar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,#FFB81C,#F2711C);border-radius:11px;animation:sl 1.4s ease-in-out infinite alternate;animation-play-state:paused}
+.s47.run .bar i{animation-play-state:running}
+@keyframes sl{to{margin-left:70%}}
+.s47 .st{position:absolute;left:18px;top:100px;font-size:18px;color:#FFF1C9}.s47 .ct{position:absolute;left:18px;top:136px;font-size:16px;color:#D8CBB0}
+@media (prefers-reduced-motion:reduce){.s44 .cur,.s47 .bar i{animation:none}}
+.pf-tip{position:absolute;left:12px;bottom:10px;font-size:14px;color:#D8CBB0;pointer-events:none}
 </style>
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">41 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">51 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -462,6 +506,37 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 <div class="card"><div class="screen"><div class="sx s41" id="s41"><ul class="nav" id="nav41"><li><a href="#">關於我們</a><ul><li><a href="#">協會簡介</a></li><li><a href="#">理監事</a></li></ul></li><li><a href="#">課程</a><ul><li><a href="#">報名中</a></li><li><a href="#">課程回顧</a></li></ul></li><li><a href="#">活動</a><ul><li><a href="#">行事曆</a></li></ul></li></ul><div class="row"><button class="m" id="a41">選單加一項</button></div><div class="ft" id="ft41">（頁尾還沒產生）</div></div></div>
 <div class="cap"><h2>㊶ 頁尾網站地圖自動長出</h2><p>頁尾直接讀上方選單長出來；按「選單加一項」，頁尾自動跟上</p></div></div>
+
+<div class="card"><div class="screen"><div class="sxc" id="pfBox"><canvas id="pf"></canvas></div><span class="pf-tip">把滑鼠（或手指）移進來</span></div>
+<div class="cap"><h2>㊷ 游標推開的粒子場</h2><p>環會慢慢追著你，環邊的短棒變大、被推開（拆自 antigravity.google，canvas 重寫）</p></div></div>
+
+<div class="card"><div class="screen s43"><div class="sxc"><canvas id="mp43"></canvas></div><span class="pill" id="l43">滑進來就換圖案</span></div>
+<div class="cap"><h2>㊸ 粒子變形成圖案</h2><p>同一批粒子不換零件，滑過去（或點一下）就排成下一個圖案</p><button id="b43">下一個圖案</button></div></div>
+
+<div class="card"><div class="screen s44"><h4 id="h44"></h4></div>
+<div class="cap"><h2>㊹ 逐字打字＋跟著跑的閃爍游標</h2><p>一個字一個字出現，閃爍游標跟在最後一個字後面</p><button id="b44">再打一次</button></div></div>
+
+<div class="card"><div class="screen s45"><div class="zone" id="z45"><span class="vid">▶ 作品影片區</span></div><div class="ring" id="r45"></div></div>
+<div class="cap"><h2>㊺ 圓形跟隨游標</h2><p>滑鼠進到區塊，圓圈跟著跑、停在按鈕上會放大；手機沒有滑鼠就不出現</p></div></div>
+
+<div class="card"><div class="screen s46"><div class="hd" id="hd46"><a href="#a46">服務</a><a href="#b46">案例</a><a href="#c46">聯絡</a></div><div class="pg" id="pg46"><section id="a46"><h5>服務</h5>點上面「案例」，平滑捲過去。</section><section id="b46"><h5>案例</h5>標題不會被固定表頭蓋住，因為程式自動扣掉表頭高度。</section><section id="c46"><h5>聯絡</h5>最後一段。</section><section style="min-height:180px"></section></div></div>
+<div class="cap"><h2>㊻ 同頁連結平滑捲到定位</h2><p>點同頁連結，慢慢捲過去，且自動扣掉固定表頭的高度</p></div></div>
+
+<div class="card"><div class="screen s47" id="s47"><div class="bar"><i></i></div><div class="st" id="st47">看得到：動畫在跑</div><div class="ct" id="ct47">已自動休息 0 次（捲走再捲回來看看）</div></div>
+<div class="cap"><h2>㊼ 重特效會自己休息</h2><p>看不到就停、分頁切走就停，手機自動降規格；捲過這一格再回來，計數會增加</p></div></div>
+
+<div class="card"><div class="screen"><div class="sxc"><canvas id="globe"></canvas></div><div class="globe-mark">大樹</div></div>
+<div class="cap"><h2>㊽ 光點地球（人脈遍全球）</h2><p>滑鼠左右移，轉得快慢會變；靠近光點會亮起來（拆自 weaveinx.com）</p></div></div>
+
+<div class="card"><div class="screen"><div class="sxc"><canvas id="flowfx"></canvas></div><span class="pf-tip">把滑鼠（或手指）移進來攪一攪</span></div>
+<div class="cap"><h2>㊾ 流光尾跡（像風在吹的光）</h2><p>幾百條光跟著看不見的風走，滑鼠到哪就捲起漩渦</p></div></div>
+
+<div class="card"><div class="screen"><div class="pulse-page" id="pulsePage"><p>先把這個小框往下捲。</p><p>第一課：開口說話。</p><p>第二課：讓 AI 幫你做事。</p><p>第三課：做一個自己的網頁。</p><p>第四課：讓作品幫你介紹自己。</p><p>第五課：教會別人。</p><p>第六課：每天進步一點點。</p><p>到底了，按右下角發光的鈕。</p></div><span class="pulse-tip" id="pulseTip">按我回到最上面</span><button class="pulse-btn" id="pulseBtn" aria-label="回到最上面">↑</button></div>
+<div class="cap"><h2>㊿ 呼吸光圈按鈕</h2><p>按鈕自己一圈一圈發光；第一次看到時，旁邊說明 3 秒就收起來</p></div></div>
+
+<div class="card"><div class="screen"><div class="sk-list" id="skList"></div></div>
+<div class="cap"><h2>51 載入閃光骨架</h2><p>資料還沒來時，先顯示會閃光的灰色輪廓，內容載入後換成真的</p><button id="skBtn">再載入一次</button></div></div>
+
 
 </div></div></div>
 <script src="ul-icons.js"></script>
@@ -777,6 +852,183 @@ function build(){const cols=[...nav.children].map(li=>{const a=li.querySelector(
 ft.innerHTML='';const m=el('nav','fmap',ft);m.setAttribute('aria-label','網站地圖');cols.forEach(c=>m.appendChild(c));const q=el('div',null,m);el('a','fch',q,'快速連結');['報名','聯絡我們'].forEach(t=>el('a',null,q,t))}
 build();new MutationObserver(build).observe(nav,{childList:true,subtree:true});
 Q('#a41').onclick=()=>{n++;const li=el('li',null,nav);el('a',null,li,'新項目 '+n).href='#';const ul=el('ul',null,li);el('a',null,el('li',null,ul),'子項目').href='#'}})();
+})();
+</script>
+<script>
+/* ㊷ */ // 游標推開的粒子場（canvas 重寫版；看不到就停＝㊼）
+(()=>{
+  const box=document.getElementById('pfBox'),cv=document.getElementById('pf'),ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,pts=[],t=0,cx=0,cy=0,tx=null,ty=null,on=false,raf=0,skip=0;
+  const ss=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+  const nz=(x,y,z)=>(Math.sin(x*1.7+z)+Math.sin(y*2.3-z*1.3)+Math.sin((x+y)*1.1+z*.7))/3;
+  const C=[[255,207,90],[255,138,61],[255,241,201]];
+  const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];
+  function build(){
+    const r=box.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    let gap=Math.max(10,Math.sqrt(W*H/(reduce||innerWidth<=768?110*9:2600)));
+    pts=[];for(let y=gap/2;y<H;y+=gap)for(let x=gap/2;x<W;x+=gap)pts.push({rx:x+(Math.random()-.5)*gap*.7,ry:y+(Math.random()-.5)*gap*.7,x:0,y:0,s:0,px:0,py:0});
+    pts.forEach(p=>{p.x=p.rx;p.y=p.ry});
+    cx=W/2;cy=H/2;
+  }
+  function frame(){
+    raf=on&&!document.hidden?requestAnimationFrame(frame):0;
+    if(innerWidth<=768&&(skip=(skip+1)%2))return;
+    t+=.016;
+    const ax=W/2+Math.sin(t*.66+94)*W*.2,ay=H/2+Math.sin(t*.75+21)*H*.1;
+    const gx=tx==null?ax:tx,gy=ty==null?ay:ty,k=tx==null?.01:.045;
+    cx+=(gx-cx)*k;cy+=(gy-cy)*k;
+    const m=Math.min(W,H),R=m*(.30+Math.sin(t)*.04+Math.cos(t*3)*.025),w=m*.16,w2=m*.07;
+    ctx.clearRect(0,0,W,H);ctx.lineCap='round';
+    for(const p of pts){
+      const dx=p.rx-cx,dy=p.ry-cy,d=Math.hypot(dx,dy)||1;
+      const band=Math.pow(Math.max(0,ss(R-2*w,R,d)-ss(R,R+w,d)),2),inn=ss(R+w2,R,d)*.4;
+      const base=Math.pow((nz(p.rx*.006,p.ry*.006,t*.5)+1.5)*.5,2)*.5;
+      const target=base+band*1.4+inn;
+      p.s+=(target-p.s)*.2;
+      const push=Math.pow(band,.75)*.18*m*.5;
+      p.px+=(dx/d*push-p.px)*.2;p.py+=(dy/d*push-p.py)*.2;
+      const x=p.rx+p.px,y=p.ry+p.py;
+      if(p.s<.12)continue;
+      const ang=Math.atan2(dy,dx)+nz(p.rx*.02,p.ry*.02,t*.85)*.5;
+      const n=(nz(p.rx*.004,p.ry*.004,t*.5)+1)*.5,pr=ss(0,.75,n*n);
+      const c=pr<.8?mix(C[0],C[1],pr/.8):mix(C[1],C[2],(pr-.8)/.2);
+      const len=Math.min(14,p.s*7),hx=Math.cos(ang)*len/2,hy=Math.sin(ang)*len/2;
+      ctx.strokeStyle='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+Math.min(1,p.s*1.1)+')';
+      ctx.lineWidth=Math.max(1.2,len*.28);
+      ctx.beginPath();ctx.moveTo(x-hx,y-hy);ctx.lineTo(x+hx,y+hy);ctx.stroke();
+    }
+  }
+  function start(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(frame)}
+  const setPos=e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(reduce&&!raf){raf=requestAnimationFrame(()=>{raf=0;frame()})}};
+  cv.addEventListener('pointermove',setPos);cv.addEventListener('pointerdown',setPos);
+  cv.addEventListener('pointerleave',()=>{tx=ty=null});
+  new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;on?start():0}),{rootMargin:'100px 0px'}).observe(box);
+  document.addEventListener('visibilitychange',start);
+  addEventListener('resize',build,{passive:true});
+  build();
+  if(reduce){on=true;frame();on=false}
+})();
+// ㊽㊾㊿51 新招示範（自己重寫；看不到就停）
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone=()=>innerWidth<760;
+  // 共用：畫布尺寸、只在看得到時跑
+  function stage(cv,build,draw,stillFrames){
+    const ctx=cv.getContext('2d');let raf=0,on=false,left=0;
+    const S={ctx,W:0,H:0,x:-9999,y:-9999};
+    const loop=now=>{raf=0;if(!on||document.hidden)return;draw(S,now);
+      if(reduce||phone()){if(--left<=0)return}raf=requestAnimationFrame(loop)};
+    const kick=()=>{if(on&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)};
+    function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.W=r.width;S.H=r.height;
+      cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);build(S);left=reduce?1:stillFrames;
+      if(reduce||phone())for(let i=0;i<left;i++)draw(S,i*16);kick()}
+    const move=e=>{const r=cv.getBoundingClientRect();S.x=e.clientX-r.left;S.y=e.clientY-r.top;if(phone()&&!reduce){left=60;kick()}};
+    cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+    cv.addEventListener('pointerleave',()=>{S.x=S.y=-9999});
+    new IntersectionObserver(es=>{on=es[0].isIntersecting;kick()}).observe(cv);
+    document.addEventListener('visibilitychange',kick);
+    let w=innerWidth,t;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(size,150)});
+    size();
+  }
+
+  // ㊽ 光點地球
+  const unit=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]};
+  const lines=[];
+  for(let lo=0;lo<360;lo+=20)lines.push(Array.from({length:61},(_,i)=>unit(-90+i*3,lo)));
+  for(let la=-60;la<=60;la+=20)lines.push(Array.from({length:91},(_,i)=>unit(la,i*4)));
+  let nodes=[],arcs=[],spin=0,tilt=-.34,last=0;
+  stage(document.getElementById('globe'),S=>{
+    const n=phone()?20:34;
+    nodes=Array.from({length:n},(_,i)=>{const y=1-i/(n-1)*2,r=Math.sqrt(1-y*y),a=i*2.39996;return{u:[Math.cos(a)*r,y,Math.sin(a)*r],hot:0,t:Math.random()}});
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    arcs=nodes.map((a,i)=>{const near=nodes.map((b,j)=>[j,dot(a.u,b.u)]).filter(v=>v[0]!==i).sort((p,q)=>q[1]-p[1]);
+      const b=nodes[near[i%3+1][0]],om=Math.acos(Math.max(-1,Math.min(1,dot(a.u,b.u))));
+      return{a,b,om,t:Math.random(),sp:.15+Math.random()*.25}});
+  },(S,now)=>{
+    const c=S.ctx,{W,H}=S,R=Math.min(W,H)*.38,dt=Math.min(.05,(now-last)/1000||.016);last=now;
+    const inside=S.x>-999,mx=inside?S.x/W-.5:0,my=inside?S.y/H-.5:0;
+    spin+=(.18+mx*.9)*dt;tilt+=(-.34+my*.7-tilt)*.05;
+    const ca=Math.cos(spin),sa=Math.sin(spin),cb=Math.cos(tilt),sb=Math.sin(tilt);
+    const pr=u=>{const x=u[0]*ca+u[2]*sa,z=-u[0]*sa+u[2]*ca,y=u[1]*cb-z*sb,z2=u[1]*sb+z*cb,p=1/(1-z2*.18);return[W/2+x*R*p,H/2-y*R*p,z2]};
+    c.clearRect(0,0,W,H);c.lineWidth=1;
+    for(const l of lines){let prev=pr(l[0]);for(let i=1;i<l.length;i++){const q=pr(l[i]);
+      c.strokeStyle='rgba(255,184,28,'+(q[2]>0?.26:.07)+')';c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(q[0],q[1]);c.stroke();prev=q}}
+    const at=(A,t)=>{const s=Math.sin(A.om)||1,p=Math.sin((1-t)*A.om)/s,q=Math.sin(t*A.om)/s,k=1+.17*Math.sin(Math.PI*t);
+      return pr([0,1,2].map(i=>(A.a.u[i]*p+A.b.u[i]*q)*k))};
+    for(const A of arcs){const z=(at(A,.5)[2]+1)/2,hot=Math.max(A.a.hot,A.b.hot);
+      c.strokeStyle='rgba(242,113,28,'+Math.min(1,.1+z*.55+hot*.4)+')';c.lineWidth=1.3+hot*1.5;c.beginPath();
+      for(let i=0;i<=24;i++){const q=at(A,i/24);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke();
+      A.t=(A.t+A.sp*dt)%1;const q=at(A,A.t);c.fillStyle='rgba(255,241,201,'+(.15+(q[2]+1)*.42)+')';c.beginPath();c.arc(q[0],q[1],2.6,0,7);c.fill()}
+    for(const n of nodes){const q=pr(n.u),d=Math.hypot(q[0]-S.x,q[1]-S.y),want=d<120?1-d/120:0;n.hot+=(want-n.hot)*.15;
+      const a=.2+(q[2]+1)*.4,r=(2+q[2])*1.2+n.hot*5;
+      c.fillStyle='rgba(255,214,92,'+(a*.22+n.hot*.3)+')';c.beginPath();c.arc(q[0],q[1],r*3,0,7);c.fill();
+      c.fillStyle='rgba(255,241,201,'+Math.min(1,a+n.hot)+')';c.beginPath();c.arc(q[0],q[1],Math.max(1,r),0,7);c.fill()}
+  },1);
+
+  // ㊾ 流光尾跡
+  let ps=[],T=0;
+  const born=(S,p)=>{p.x=Math.random()*S.W;p.y=Math.random()*S.H;p.vx=p.vy=0;p.life=90+Math.random()*220;return p};
+  stage(document.getElementById('flowfx'),S=>{ps=Array.from({length:phone()?250:700},()=>born(S,{}));S.ctx.fillStyle='#0d0b07';S.ctx.fillRect(0,0,S.W,S.H)},S=>{
+    const c=S.ctx;T+=.0026;
+    c.globalCompositeOperation='source-over';c.fillStyle='rgba(13,11,7,.045)';c.fillRect(0,0,S.W,S.H);
+    c.globalCompositeOperation='lighter';c.lineCap='round';c.lineWidth=1.4;
+    for(const p of ps){
+      const a=(Math.sin(p.x*.0062+T)+Math.sin(p.y*.0081-T*1.4)+Math.sin((p.x+p.y)*.0037+T*.6))*1.5;
+      const dx=p.x-S.x,dy=p.y-S.y,d=Math.hypot(dx,dy)||1;
+      if(d<170){const f=(1-d/170)**2*1.6;p.vx+=(-dy/d+dx/d*.2)*f;p.vy+=(dx/d+dy/d*.2)*f}
+      const nx=p.x+Math.cos(a)*1.7+p.vx,ny=p.y+Math.sin(a)*1.7+p.vy;p.vx*=.92;p.vy*=.92;
+      const h=28+((p.x/S.W)*30);
+      c.strokeStyle='hsla('+h+',95%,62%,.5)';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(nx,ny);c.stroke();
+      p.x=nx;p.y=ny;if(--p.life<0||nx<-30||nx>S.W+30||ny<-30||ny>S.H+30)born(S,p)}
+    c.globalCompositeOperation='source-over';
+  },90);
+
+  // ㊿ 呼吸光圈按鈕
+  const page=document.getElementById('pulsePage'),tip=document.getElementById('pulseTip'),btn=document.getElementById('pulseBtn');
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),3000)},{threshold:.9}).observe(btn);
+  btn.addEventListener('click',()=>page.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+  // 51 載入閃光骨架
+  const list=document.getElementById('skList'),sb=document.getElementById('skBtn');let timer=0;
+  const people=[['講','王老師','AI 工具入門・台南','#FFD65C'],['會','林會長','社團經營・高雄','#F2945C'],['店','陳老闆','在地小店・嘉義','#9FD3A8']];
+  const row=(a,b)=>'<div class="sk-row">'+a+'<div>'+b+'</div></div>';
+  function load(){clearTimeout(timer);
+    list.setAttribute('aria-busy','true');
+    list.innerHTML=people.map(()=>row('<div class="sk-av sk"></div>','<div class="sk-bar" style="width:45%"></div><div class="sk-bar" style="width:80%"></div>')).join('');
+    timer=setTimeout(()=>{list.removeAttribute('aria-busy');list.innerHTML=people.map(p=>row('<div class="sk-av" style="background:'+p[3]+'">'+p[0]+'</div>','<b>'+p[1]+'</b><span>'+p[2]+'</span>')).join('')},2600)}
+  sb.addEventListener('click',load);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{threshold:.3}).observe(list);
+  load();
+})();
+
+/* ㊸～㊼ 示範（自己重寫） */
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ㊸ 粒子變形成圖案
+const cv=document.getElementById('mp43'),cx=cv.getContext('2d'),N=240;let W,H,sh=0,P=[],on=false,raf=0;
+const shapes=[(i,r)=>{const a=i/N*6.2832;return[Math.cos(a)*r,Math.sin(a)*r]},(i,r)=>{const a=i/N*6.2832;return[16*Math.sin(a)**3*r/17,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*r/17]},(i,r)=>{const a=i/N*6.2832,k=(i%2?.45:1)*r;const q=Math.floor(i/(N/10))*.6283;const aa=q+((i%(N/10))/(N/10))*.6283;const rr=(Math.floor(i/(N/10))%2?.45:1)*r;return[Math.sin(aa)*rr,-Math.cos(aa)*rr]},(i,r)=>{const s=i/N*4,e=Math.floor(s),f=s-e,q=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]];return[(q[e][0]+(q[e+1][0]-q[e][0])*f)*r*.8,(q[e][1]+(q[e+1][1]-q[e][1])*f)*r*.8]}];
+const names=['圓','愛心','星星','方塊'];
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);P=Array.from({length:N},(_,i)=>({x:W/2,y:H/2,i}));draw(true)}
+function draw(still){const R=Math.min(W,H)*.34;let moving=false;cx.clearRect(0,0,W,H);for(const p of P){const t=shapes[sh](p.i,R),tx=W/2+t[0],ty=H/2+t[1];p.x+=(tx-p.x)*(still?1:.12);p.y+=(ty-p.y)*(still?1:.12);if(Math.abs(tx-p.x)+Math.abs(ty-p.y)>.5)moving=true;cx.fillStyle='rgba(255,'+(184+p.i%60)+',60,.9)';cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill()}
+ if(moving&&on&&!reduce)raf=requestAnimationFrame(()=>draw());else raf=0}
+function next(){sh=(sh+1)%shapes.length;document.getElementById('l43').textContent='現在：'+names[sh]+'（再滑進來換下一個）';if(reduce){draw(true)}else if(!raf)raf=requestAnimationFrame(()=>draw())}
+cv.addEventListener('pointerenter',next);document.getElementById('b43').onclick=next;
+new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(()=>draw())}).observe(cv);addEventListener('resize',size);size();
+// ㊹ 逐字打字
+const h=document.getElementById('h44'),TXT='你有才華，我有資源。讓才華被看見。';let tm=0;
+function type(){clearTimeout(tm);h.innerHTML='<span id="t44"></span><span class="cur"></span>';const s=document.getElementById('t44');let i=0;if(reduce){s.textContent=TXT;return}(function step(){s.textContent=TXT.slice(0,++i);if(i<TXT.length)tm=setTimeout(step,70)})()}
+document.getElementById('b44').onclick=type;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();type()}}).observe(h);
+// ㊺ 圓形跟隨游標
+const z=document.getElementById('z45'),r45=document.getElementById('r45');
+if(matchMedia('(hover:hover)').matches){z.addEventListener('pointermove',e=>{const b=z.parentElement.getBoundingClientRect();r45.style.left=e.clientX-b.left+'px';r45.style.top=e.clientY-b.top+'px';r45.classList.add('on');r45.classList.toggle('big',!!e.target.closest('.vid'))});z.addEventListener('pointerleave',()=>r45.classList.remove('on','big'))}else z.firstChild.textContent='▶ 作品影片區（手機沒有滑鼠，圓圈不出現）';
+// ㊻ 平滑捲到定位（扣掉固定表頭）
+const pg=document.getElementById('pg46'),hd=document.getElementById('hd46');
+hd.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=pg.querySelector(a.getAttribute('href'));pg.scrollTo({top:t.offsetTop-hd.offsetHeight-8+56,behavior:reduce?'auto':'smooth'})});
+// ㊼ 看不到就停
+const s47=document.getElementById('s47'),st=document.getElementById('st47'),ct=document.getElementById('ct47');let n=0,was=false;
+const set=v=>{s47.classList.toggle('run',v);st.textContent=v?'看得到：動畫在跑':'看不到：動畫已停';if(was&&!v){n++;ct.textContent='已自動休息 '+n+' 次（捲走再捲回來看看）'}was=true};
+new IntersectionObserver(es=>set(es[0].isIntersecting&&!document.hidden)).observe(s47);document.addEventListener('visibilitychange',()=>set(!document.hidden));
 })();
 </script>
 </body>
