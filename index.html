@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 53 招示範</title>
+<title>反向技能書 54 招示範</title>
 <link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
@@ -390,6 +390,13 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s53 .trail{font-size:14px;color:#D8CBB0;margin:0}
 .s53 .result{font:700 19px/1.6 "Noto Serif TC",serif;color:#FFF1C9;margin:0}
 .s53 .again{align-self:flex-start;margin-top:4px}
+
+.s54{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+.s54 .list{display:flex;gap:8px;color:#D8CBB0;font-size:15px}
+.s54 .list span{border:1px solid #6b5a3a;border-radius:8px;padding:4px 10px}
+.s54 .list span.now{color:#FFD65C;border-color:#FFD65C}
+.s54 button.go{font:700 20px "Noto Sans TC",sans-serif;background:#FFB81C;color:#1E1A14;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.s54 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 </style>
 </head>
 <body>
@@ -565,6 +572,9 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 <div class="card"><div class="screen s53" id="s53"></div>
 <div class="cap"><h2>53 會跳題的分支測驗＋算分分流</h2><p>選了身分，後面只問跟你有關的題；答完依身分＋分數給不同建議</p><button id="b53">重新測一次</button></div></div>
+
+<div class="card"><div class="screen s54" id="s54"></div>
+<div class="cap"><h2>54 一鍵連播一整組 YouTube 影片</h2><p>按下去自動接續播完這一組，不用自己寫下一支要換誰</p></div></div>
 
 
 </div></div></div>
@@ -1122,6 +1132,17 @@ function render(){
 }
 render();
 document.getElementById('b53').onclick=()=>{ans={};render()};
+})();
+
+/* 54 一鍵連播一整組 YouTube 影片（自己重寫，拆自 grant-direction.com.tw） */
+(()=>{
+const box=document.getElementById('s54');
+const V=[['jNQXAC9IVRw','示範影片一'],['aqz-KE-bpKQ','示範影片二'],['M7lc1UVf-VE','示範影片三']];
+box.innerHTML='<div class="list">'+V.map((v,i)=>'<span>'+(i+1)+'. '+v[1]+'</span>').join('')+'</div><button class="go" id="b54">▶ 連播這組 '+V.length+' 支</button>';
+document.getElementById('b54').onclick=()=>{
+ const first=V[0][0],rest=V.slice(1).map(v=>v[0]).join(',');
+ box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+first+'?playlist='+rest+'&autoplay=1&rel=0" title="連播示範" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+};
 })();
 </script>
 </body>
