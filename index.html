@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 51 招示範</title>
+<title>反向技能書 53 招示範</title>
 <link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
@@ -367,6 +367,29 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s47 .st{position:absolute;left:18px;top:100px;font-size:18px;color:#FFF1C9}.s47 .ct{position:absolute;left:18px;top:136px;font-size:16px;color:#D8CBB0}
 @media (prefers-reduced-motion:reduce){.s44 .cur,.s47 .bar i{animation:none}}
 .pf-tip{position:absolute;left:12px;bottom:10px;font:700 20px "Noto Sans TC",sans-serif;color:rgba(255,241,201,.85);pointer-events:none}
+
+.s52{position:relative}
+.s52 svg{position:absolute;inset:0;width:100%;height:100%}
+.s52 .hole{transform-box:fill-box;transform-origin:center;animation:holeIn .9s ease-out}
+@keyframes holeIn{from{transform:scale(.15)}to{transform:scale(1)}}
+.s52 #fog52{transition:opacity 1.4s ease .3s}
+.s52 #fog52.clear{opacity:0}
+.s52 .spot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#FBF7EE;color:#2B2416;font:700 15px/34px "Noto Sans TC",sans-serif;text-align:center;border:2px solid #161412;cursor:pointer;padding:0;animation:s52bob 2.4s ease-in-out infinite}
+.s52 .spot:nth-child(2){animation-delay:.6s}.s52 .spot:nth-child(3){animation-delay:1.2s}
+.s52 .spot.done{opacity:.35;cursor:default}
+@keyframes s52bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.s52 .hint{position:absolute;left:12px;bottom:10px;font:700 16px "Noto Sans TC",sans-serif;color:rgba(255,241,201,.85)}
+.s52 .again{position:absolute;right:10px;bottom:10px}
+@media (prefers-reduced-motion:reduce){.s52 .hole,.s52 .spot{animation:none}}
+
+.s53{position:absolute;inset:0;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.s53 .q{font:700 21px/1.5 "Noto Serif TC",serif;color:#FFF1C9;margin:0}
+.s53 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.s53 .opts button{font:600 16px "Noto Sans TC",sans-serif;background:#3a2d18;color:#FFD65C;border:1px solid #6b5a3a;border-radius:8px;padding:8px 14px;cursor:pointer}
+.s53 .opts button:hover{background:#4a3a20}
+.s53 .trail{font-size:14px;color:#D8CBB0;margin:0}
+.s53 .result{font:700 19px/1.6 "Noto Serif TC",serif;color:#FFF1C9;margin:0}
+.s53 .again{align-self:flex-start;margin-top:4px}
 </style>
 </head>
 <body>
@@ -536,6 +559,12 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 <div class="card"><div class="screen"><div class="sk-list" id="skList"></div></div>
 <div class="cap"><h2>51 載入閃光骨架</h2><p>資料還沒來時，先顯示會閃光的灰色輪廓，內容載入後換成真的</p><button id="skBtn">再載入一次</button></div></div>
+
+<div class="card"><div class="screen s52" id="s52"></div>
+<div class="cap"><h2>52 霧散開的等角小島地圖</h2><p>點地圖上的三個站，霧會在那一帶散開；三站都走完，剩下的霧整片淡出</p><button id="b52">重新蓋上霧</button></div></div>
+
+<div class="card"><div class="screen s53" id="s53"></div>
+<div class="cap"><h2>53 會跳題的分支測驗＋算分分流</h2><p>選了身分，後面只問跟你有關的題；答完依身分＋分數給不同建議</p><button id="b53">重新測一次</button></div></div>
 
 
 </div></div></div>
@@ -1029,6 +1058,70 @@ hd.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.pre
 const s47=document.getElementById('s47'),st=document.getElementById('st47'),ct=document.getElementById('ct47');let n=0,was=false;
 const set=v=>{s47.classList.toggle('run',v);st.textContent=v?'看得到：動畫在跑':'看不到：動畫已停';if(was&&!v){n++;ct.textContent='已自動休息 '+n+' 次（捲走再捲回來看看）'}was=true};
 new IntersectionObserver(es=>set(es[0].isIntersecting&&!document.hidden)).observe(s47);document.addEventListener('visibilitychange',()=>set(!document.hidden));
+})();
+
+/* 52 霧散開的等角小島地圖（自己重寫，拆自 mii-lab.tw） */
+(()=>{
+const box=document.getElementById('s52');
+box.innerHTML='<svg viewBox="0 0 300 180" aria-hidden="true">'
+ +'<ellipse cx="150" cy="112" rx="118" ry="54" fill="#CFE3C2"/>'
+ +'<ellipse cx="150" cy="120" rx="92" ry="36" fill="#B9D6A6"/>'
+ +'<circle cx="80" cy="120" r="9" fill="#8A6A3C"/><circle cx="150" cy="62" r="9" fill="#8A6A3C"/><circle cx="220" cy="120" r="9" fill="#8A6A3C"/>'
+ +'<defs><filter id="fogBlur52" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>'
+ +'<mask id="fogMask52" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="180"><rect width="300" height="180" fill="#fff"/><g id="holes52" filter="url(#fogBlur52)"></g></mask></defs>'
+ +'<g id="fog52" mask="url(#fogMask52)"><rect width="300" height="180" fill="#EEF3F1"/></g></svg>'
+ +'<button class="spot" id="sp52-0" style="left:80px;top:120px">1</button>'
+ +'<button class="spot" id="sp52-1" style="left:150px;top:62px">2</button>'
+ +'<button class="spot" id="sp52-2" style="left:220px;top:120px">3</button>'
+ +'<span class="hint" id="hint52">點地圖上三個站</span>';
+const spots=[['0',80,120],['1',150,62],['2',220,120]];
+const holes=document.getElementById('holes52'),fog=document.getElementById('fog52'),hint=document.getElementById('hint52');
+let done=new Set();
+function openSpot(i,x,y){
+ if(done.has(i))return;done.add(i);
+ holes.insertAdjacentHTML('beforeend','<circle class="hole" cx="'+x+'" cy="'+y+'" r="40" fill="#000"/>');
+ const b=document.getElementById('sp52-'+i);b.classList.add('done');b.disabled=true;
+ if(done.size===spots.length){hint.textContent='三站都走完了';setTimeout(()=>fog.classList.add('clear'),300)}
+}
+spots.forEach(([i,x,y])=>document.getElementById('sp52-'+i).onclick=()=>openSpot(i,x,y));
+document.getElementById('b52').onclick=()=>{
+ done=new Set();holes.innerHTML='';fog.classList.remove('clear');hint.textContent='點地圖上三個站';
+ spots.forEach(([i])=>{const b=document.getElementById('sp52-'+i);b.classList.remove('done');b.disabled=false});
+};
+})();
+
+/* 53 會跳題的分支測驗＋算分分流（自己重寫，拆自 mii-lab.tw） */
+(()=>{
+const box=document.getElementById('s53');
+const Q2={open:['你現在卡在',[['first','還沒做出第一個作品',0],['scale','做出來了，想讓更多人用',2]]],
+          job:['你現在最想要',[['learn','先自己學會怎麼用',0],['push','說服同事或主管一起用',2]]]};
+const RESULT={
+ open_first:'先別急著求廣，第一個能用的東西做出來最重要。建議從一個小工具開始，做完立刻能看到效果。',
+ open_scale:'你已經過了從零到一，接下來是把它變成大家都能用、你一個人不用每次重做。',
+ job_learn:'別人幫不上忙之前，先自己摸熟一次。挑一個每天都在做的小事，先做出一個能用的版本。',
+ job_push:'工具做出來了，接下來是讓第二個人、第三個人也會用，流程比技術更關鍵。',
+ stu:'還沒進職場也沒關係，先從一個自己真的會用到的小工具開始練手感，之後不管走哪條路都用得上。'
+};
+let ans={};
+function render(){
+ if(!ans.who){
+  box.innerHTML='<p class="q">你現在比較常</p><div class="opts">'
+   +'<button data-k="who" data-v="open">自己創業／接案</button>'
+   +'<button data-k="who" data-v="job">在公司上班</button>'
+   +'<button data-k="who" data-v="stu">還在讀書</button></div>';
+ }else if(ans.who!=='stu'&&!ans.step2){
+  const[q,opts]=Q2[ans.who];
+  box.innerHTML='<p class="trail">你是：'+(ans.who==='open'?'創業／接案':'上班')+'</p><p class="q">'+q+'</p><div class="opts">'
+   +opts.map(o=>'<button data-k="step2" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+ }else{
+  const key=ans.who==='stu'?'stu':ans.who+'_'+ans.step2;
+  box.innerHTML='<p class="result">'+RESULT[key]+'</p><button class="opts" id="b53r" style="margin-top:4px">重新測一次</button>';
+  document.getElementById('b53r').onclick=()=>{ans={};render()};
+ }
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ans[b.dataset.k]=b.dataset.v;render()});
+}
+render();
+document.getElementById('b53').onclick=()=>{ans={};render()};
 })();
 </script>
 </body>
