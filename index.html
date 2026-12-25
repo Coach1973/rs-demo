@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>反向技能書 54 招示範</title>
+<title>反向技能書 56 招示範</title>
 <link rel="stylesheet" href="ul-icons.css">
 <style>
 :root{--bg:#FFFBF2;--card:#fff;--ink:#2B2416;--ink2:#6B5F49;--line:#F1E4C6;--sun:#FFB81C;--sun2:#FFD65C;--soft:#FFF3D1;--orange:#F2711C;--night:#1E1A14;--sans:"Noto Sans TC","PingFang TC",sans-serif}
@@ -397,6 +397,43 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 .s54 .list span.now{color:#FFD65C;border-color:#FFD65C}
 .s54 button.go{font:700 20px "Noto Sans TC",sans-serif;background:#FFB81C;color:#1E1A14;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
 .s54 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+
+.s55{position:relative;overflow:hidden;background:#0a0e1a}
+.s55 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s55 .hud{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:14px;pointer-events:none}
+.s55 .st{display:flex;gap:6px;flex-wrap:wrap}
+.s55 .st span{font:700 12px var(--sans);padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.1);color:#94a3b8;border:1px solid rgba(255,255,255,.15);transition:.25s}
+.s55 .st span.on{background:#FFB81C;color:#1E1A14;border-color:#FFD65C}
+.s55 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .5s}
+.s55 .chips i{font-style:normal;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(30,41,59,.78);color:#f8fafc;border:1px solid rgba(255,214,92,.35)}
+.s55.st-armed .chips{opacity:0;transform:translateY(14px) scale(.92)}
+.s55.st-entered .chips{opacity:1;transform:translateY(0) scale(1)}
+.s55.st-launched .chips{opacity:.35;transform:scale(1.16)}
+.s55.st-landed .chips{opacity:1;transform:scale(1)}
+.s55 .bar{display:flex;justify-content:center;pointer-events:auto}
+.s55 .bar button{font:700 15px var(--sans);padding:8px 16px;border-radius:99px;background:#FFB81C;color:#1E1A14;border:0;cursor:pointer}
+
+.s56{display:flex;flex-direction:column;gap:8px;padding:12px;background:#16130e;color:#f5ebd6;font-size:14px;overflow:hidden}
+.s56 .tabs{display:flex;gap:6px;flex-wrap:wrap}
+.s56 .tabs button{font:700 13px var(--sans);padding:5px 10px;border-radius:99px;background:#2b2416;color:#d8cbb0;border:1px solid #4e422b;cursor:pointer}
+.s56 .tabs button.on{background:#FFB81C;color:#1E1A14;border-color:#FFD65C}
+.s56 .q{align-self:flex-end;background:#3a2f1a;color:#fff3d1;padding:6px 11px;border-radius:12px 12px 2px 12px;max-width:92%;font-size:13.5px}
+.s56 .used{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:12px;color:#cbbd9e}
+.s56 .used b{background:#262015;border:1px solid #594b30;color:#FFD65C;padding:2px 7px;border-radius:6px;font-weight:700}
+.s56 .slot{flex:1;min-height:110px;border-radius:10px;background:#0e0c09;border:1px solid #3c3220;padding:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;animation:s56in .22s ease}
+@keyframes s56in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.s56 canvas.orb{width:100%;height:112px;cursor:grab;touch-action:none}
+.s56 canvas.orb:active{cursor:grabbing}
+.s56 .srt{width:100%;display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.s56 .srt div{display:flex;gap:8px;padding:4px 7px;border-radius:6px;background:#1d1912;cursor:pointer}
+.s56 .srt div.hi{background:#3d2f14;color:#FFD65C}
+.s56 .srt span{font-family:monospace;color:#9b8e73}
+.s56 .aud{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}
+.s56 .bars{display:flex;gap:4px;align-items:flex-end;height:44px}
+.s56 .bars i{width:7px;background:#FFB81C;border-radius:3px;display:block;animation:s56eq .8s ease-in-out infinite alternate}
+@keyframes s56eq{from{height:10px;opacity:.55}to{height:40px;opacity:1}}
+.s56 .script{width:100%;font-size:13px;line-height:1.65;color:#e8dcc2}
+.s56 .script b{color:#FFD65C}
 </style>
 </head>
 <body>
@@ -575,6 +612,12 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 
 <div class="card"><div class="screen s54" id="s54"></div>
 <div class="cap"><h2>54 一鍵連播一整組 YouTube 影片</h2><p>按下去自動接續播完這一組，不用自己寫下一支要換誰</p></div></div>
+
+<div class="card"><div class="screen s55 st-armed" id="s55"></div>
+<div class="cap"><h2>55 星雲星塵三層畫布＋發射序列加速</h2><p>三層透明畫布疊出立體星空，按發射就依 armed→entered→launched(warp)→landed 衝刺落地</p><button id="b55">重新進入開場序列</button></div></div>
+
+<div class="card"><div class="screen s56" id="s56"></div>
+<div class="cap"><h2>56 分頁式聊天氣泡＋可替換成果預覽</h2><p>點上方分頁切換情境：共用同一套提問與步驟清單，只抽換底下互動媒體元件</p></div></div>
 
 
 </div></div></div>
@@ -1143,6 +1186,121 @@ document.getElementById('b54').onclick=()=>{
  const first=V[0][0],rest=V.slice(1).map(v=>v[0]).join(',');
  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+first+'?playlist='+rest+'&autoplay=1&rel=0" title="連播示範" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
 };
+})();
+
+/* 55 星雲星塵三層畫布＋發射序列加速（自己重寫，拆自 tava-ai.com） */
+(()=>{
+const box=document.getElementById('s55');
+box.innerHTML='<canvas class="kbs-neb"></canvas><canvas class="kbs-dust"></canvas><canvas class="kbs-micro"></canvas>'
+ +'<div class="hud"><div class="st"><span data-s="armed">armed</span><span data-s="entered">entered</span><span data-s="launched">launched</span><span data-s="landed">landed</span></div>'
+ +'<div class="chips"><i>品牌故事</i><i>活動報名</i><i>媒合圖卡</i><i>見證短片</i></div>'
+ +'<div class="bar"><button id="b55go">🚀 點火發射 Warp</button></div></div>';
+const cs=[...box.querySelectorAll('canvas')],ctxs=cs.map(c=>c.getContext('2d'));
+let W=320,H=220,warp=0,state='armed',vis=false,raf=0;
+const dust=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:.9+Math.random()*.6,a:.32+Math.random()*.38,vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006}));
+const micro=Array.from({length:65},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*.5,a:.25+Math.random()*.45}));
+function resize(){
+ const r=box.getBoundingClientRect(); W=Math.max(200,Math.floor(r.width)); H=Math.max(180,Math.floor(r.height));
+ cs.forEach(c=>{c.width=W;c.height=H});
+}
+function setState(s){
+ state=s; box.className='screen s55 st-'+s;
+ box.querySelectorAll('.st span').forEach(el=>el.classList.toggle('on',el.dataset.s===s));
+}
+function enterSeq(){
+ warp=0; setState('armed');
+ setTimeout(()=>{if(state==='armed')setState('entered')},420);
+}
+function triggerWarp(){
+ setState('launched'); warp=1;
+ setTimeout(()=>setState('landed'),900);
+}
+let t=0;
+function tick(){
+ if(!vis){raf=0;return}
+ t+=0.015; warp*=0.94;
+ const c0=ctxs[0]; c0.clearRect(0,0,W,H);
+ const g1=c0.createRadialGradient(W*(.3+.08*Math.sin(t)),H*.35,10,W*.3,H*.35,W*.55);
+ g1.addColorStop(0,'rgba(255,184,28,.22)'); g1.addColorStop(1,'rgba(10,14,26,0)');
+ c0.fillStyle=g1; c0.fillRect(0,0,W,H);
+ const g2=c0.createRadialGradient(W*(.75+.06*Math.cos(t)),H*.7,10,W*.75,H*.7,W*.5);
+ g2.addColorStop(0,'rgba(46,139,192,.26)'); g2.addColorStop(1,'rgba(10,14,26,0)');
+ c0.fillStyle=g2; c0.fillRect(0,0,W,H);
+ const c1=ctxs[1]; c1.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2;
+ dust.forEach(p=>{
+  const dx=p.x*W-cx,dy=p.y*H-cy;
+  if(warp>0.03){
+   p.x+=(dx/W)*warp*0.09; p.y+=(dy/H)*warp*0.09;
+   if(p.x<0||p.x>1||p.y<0||p.y>1){p.x=.5+(Math.random()-.5)*.25;p.y=.5+(Math.random()-.5)*.25}
+   c1.strokeStyle='rgba(255,224,140,'+Math.min(1,p.a+warp*.4)+')';
+   c1.lineWidth=p.r; c1.beginPath(); c1.moveTo(p.x*W,p.y*H); c1.lineTo(p.x*W-dx*warp*.16,p.y*H-dy*warp*.16); c1.stroke();
+  }else{
+   p.x=(p.x+p.vx+1)%1; p.y=(p.y+p.vy+1)%1;
+   c1.fillStyle='rgba(255,244,214,'+p.a+')'; c1.beginPath(); c1.arc(p.x*W,p.y*H,p.r,0,6.283); c1.fill();
+  }
+ });
+ const c2=ctxs[2]; c2.clearRect(0,0,W,H);
+ micro.forEach((p,i)=>{
+  const tw=.5+.5*Math.sin(t*2.4+i);
+  c2.fillStyle='rgba(200,230,255,'+(p.a*tw)+')';
+  c2.fillRect(p.x*W,p.y*H,p.r*1.6,p.r*1.6);
+ });
+ raf=requestAnimationFrame(tick);
+}
+resize(); enterSeq();
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)tick()},{threshold:.1}).observe(box);
+document.getElementById('b55go').onclick=triggerWarp;
+document.getElementById('b55').onclick=enterSeq;
+})();
+
+/* 56 分頁式聊天氣泡＋可替換成果預覽（自己重寫，拆自 tava-ai.com） */
+(()=>{
+const box=document.getElementById('s56');
+const TABS=[
+ {id:'orb',label:'互動星圖',q:'幫我做一個可以拖曳轉動的資源軌道預覽',used:['3D 軌道畫布','手勢拖曳'],kind:'orb'},
+ {id:'srt',label:'字幕軌道',q:'把這段 30 秒介紹切出對齊時間軸的字幕',used:['語音切段','.srt 時間軸'],kind:'srt'},
+ {id:'aud',label:'音樂節拍',q:'幫座談會開場配一段 15 秒暖場節奏',used:['節拍波形','循環播放器'],kind:'aud'},
+ {id:'txt',label:'腳本台詞',q:'寫三句 10 秒破題口白，讓人立刻有共鳴',used:['金句拆解','逐行提詞卡'],kind:'txt'}
+];
+let cur=0,ang=0.6;
+function drawOrb(cv){
+ const ctx=cv.getContext('2d'),w=cv.width=cv.clientWidth||280,h=cv.height=112,cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(255,214,92,.35)'; ctx.beginPath(); ctx.ellipse(cx,cy,78,24,0,0,6.283); ctx.stroke();
+ const g=ctx.createRadialGradient(cx-6,cy-6,4,cx,cy,22); g.addColorStop(0,'#FFD65C'); g.addColorStop(1,'#C87A19');
+ ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,20,0,6.283); ctx.fill();
+ ['客戶','顧問','夥伴','廠商','執行'].forEach((n,i)=>{
+  const a=ang+i*1.256,x=cx+Math.cos(a)*78,y=cy+Math.sin(a)*24,sc=.75+.35*((Math.sin(a)+1)/2);
+  ctx.fillStyle='rgba(46,139,192,.9)'; ctx.beginPath(); ctx.arc(x,y,10*sc,0,6.283); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='700 '+Math.round(10*sc)+'px sans-serif'; ctx.textAlign='center'; ctx.fillText(n,x,y+3.5);
+ });
+}
+function render(){
+ const t=TABS[cur];
+ box.innerHTML='<div class="tabs">'+TABS.map((x,i)=>'<button class="'+(i===cur?'on':'')+'" data-i="'+i+'">'+x.label+'</button>').join('')+'</div>'
+  +'<div class="q">「'+t.q+'」</div>'
+  +'<div class="used">好了，用到：'+t.used.map(u=>'<b>'+u+'</b>').join('')+'</div>'
+  +'<div class="slot" id="s56slot"></div>';
+ const slot=document.getElementById('s56slot');
+ if(t.kind==='orb'){
+  slot.innerHTML='<canvas class="orb" title="左右拖曳旋轉"></canvas>';
+  const cv=slot.querySelector('canvas'); drawOrb(cv);
+  let drag=false,lx=0;
+  cv.onpointerdown=e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;ang+=(e.clientX-lx)*0.02;lx=e.clientX;drawOrb(cv)};
+  cv.onpointerup=()=>drag=false;
+ }else if(t.kind==='srt'){
+  slot.innerHTML='<div class="srt"><div class="hi"><span>00:00 → 00:04</span>這世界上到處都有被埋沒的實力派</div><div><span>00:04 → 00:08</span>市場那麼大，唯有合作拿得下</div><div><span>00:08 → 00:12</span>10 秒看見你的專屬合作資源圖</div></div>';
+  slot.querySelectorAll('.srt div').forEach(d=>d.onclick=()=>{slot.querySelectorAll('.srt div').forEach(x=>x.classList.remove('hi'));d.classList.add('hi')});
+ }else if(t.kind==='aud'){
+  slot.innerHTML='<div class="aud"><div class="bars">'+Array.from({length:12},(_,i)=>'<i style="animation-delay:'+(i*0.09)+'s"></i>').join('')+'</div><div style="font-size:12px;color:#cbbd9e">♪ 暖場輕快節拍・108 BPM（循環預覽）</div></div>';
+ }else{
+  slot.innerHTML='<div class="script"><div><b>01 破題：</b>先別聽長篇計畫，先看你立刻能拿到的資源。</div><div><b>02 反轉：</b>選完專業與需求，10 秒配出真實專家名單。</div><div><b>03 收口：</b>就算自認小人物，你依然是世界的大禮物。</div></div>';
+ }
+ box.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+}
+render();
 })();
 </script>
 </body>
