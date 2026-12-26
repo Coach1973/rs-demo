@@ -438,7 +438,7 @@ button{font:700 20px var(--sans);background:var(--sun);color:var(--night);border
 </head>
 <body>
 <div class="hero-wrap"><section class="hero" id="hero"><canvas id="cvh"></canvas>
-<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1">51 招，每招都能玩</span></span></h1>
+<div class="in"><h1><span class="ln"><span style="--i:0">反向技能書</span></span><span class="ln"><span style="--i:1"><b class="moveN">56</b> 招，每招都能玩</span></span></h1>
 <p><span class="ln"><span style="--i:2">下面每一格都是真的會動的示範，</span></span><span class="ln"><span style="--i:3">要用哪一招，跟 AI 說「我要第幾招」就行。</span></span></p>
 <div class="dn">↓ 往下捲，開場會縮成卡片</div></div></section></div>
 <div class="after"><div class="wrap">
@@ -1303,5 +1303,7 @@ function render(){
 render();
 })();
 </script>
+<script>/* 招式總數＝示範卡張數（教練 2026-12-26：新增招式後大字沒跟著改） */
+(function(){var n=document.querySelectorAll(".grid .card").length;if(!n)return;document.querySelectorAll(".moveN").forEach(function(e){e.textContent=n});document.title="反向技能書 "+n+" 招示範"})();</script>
 </body>
 </html>
